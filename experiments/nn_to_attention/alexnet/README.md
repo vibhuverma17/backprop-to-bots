@@ -3,11 +3,11 @@
 Krizhevsky, Sutskever & Hinton, *ImageNet Classification with Deep Convolutional Neural
 Networks*, NeurIPS 2012. The paper is in `paper/alexnet_krizhevsky_2012.pdf`.
 
-![AlexNet architecture, animated layer by layer](../../../gifs/nn_to_attention/alexnet.gif)
+![AlexNet architecture, animated layer by layer](../../../docs/gifs/nn_to_attention/alexnet.gif)
 
 Where AlexNet sits in the story that leads to LLMs:
 [From Neural Networks to LLMs, Agents and Physical AI](https://vibhuverma17.github.io/nn2llms/).
-The GIF comes from `gifs/make_gifs.py` at the repo root.
+The GIF comes from `docs/gifs/make_gifs.py`.
 
 **Results so far: [every experiment on smaller data](results/imagenette/).** We ran the paper's
 recipe on Imagenette (10 ImageNet classes, 9.5k training images) instead of ILSVRC-2012

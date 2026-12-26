@@ -5,7 +5,7 @@ He, Zhang, Ren & Sun, *Deep Residual Learning for Image Recognition*, 2015
 (Sec. 4.2, Table 6, Figs. 1, 6 and 7). The ImageNet and detection results are printed for
 reference only, because they would take weeks on one Mac.
 
-![A residual block: x goes through F and around it on a skip path](../../../gifs/nn_to_attention/residual.gif)
+![A residual block: x goes through F and around it on a skip path](../../../docs/gifs/nn_to_attention/residual.gif)
 
 **Results so far:** [10k-iteration run of plain vs ResNet at 20 and 56 layers](results/short-10k/). The degradation problem is reproduced: plain-56 has 3× plain-20's training error, while ResNet-56 trains as well as ResNet-20.
 

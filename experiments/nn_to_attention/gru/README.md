@@ -8,7 +8,7 @@ This paper stands in for Cho et al. (2014), the paper that introduced the GRU: C
 experiments are statistical machine translation scored with Moses, which cannot be replicated
 from the paper alone.
 
-![A GRU cell: reset gate, candidate, update gate, then the blended new state](../../../gifs/nn_to_attention/gru.gif)
+![A GRU cell: reset gate, candidate, update gate, then the blended new state](../../../docs/gifs/nn_to_attention/gru.gif)
 
 **Results so far: [tanh vs LSTM vs GRU on JSB Chorales, one run](results/jsb/).** GRU is best
 (test NLL 8.49; paper 8.54), but LSTM (8.53) and tanh (8.54) are within noise of it. Our tanh RNN is
@@ -24,7 +24,7 @@ well-chosen learning rate far more than the plain RNN does.
 
 Where the GRU sits in the story that leads to LLMs:
 [From Neural Networks to LLMs, Agents and Physical AI](https://vibhuverma17.github.io/nn2llms/#p-lstm).
-The GIF comes from `gifs/make_gifs.py` at the repo root.
+The GIF comes from `docs/gifs/make_gifs.py`.
 
 ## Quick start
 

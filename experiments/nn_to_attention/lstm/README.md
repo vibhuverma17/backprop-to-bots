@@ -5,7 +5,7 @@ The paper is in `paper/hochreiter_schmidhuber_1997.pdf`. The original LSTM: memo
 is updated by addition (the "constant error carousel"), so error can flow back over 1,000 steps
 without vanishing.
 
-![An LSTM cell's gates acting in turn on the cell state](../../../gifs/nn_to_attention/lstm.gif)
+![An LSTM cell's gates acting in turn on the cell state](../../../docs/gifs/nn_to_attention/lstm.gif)
 
 **Results so far: [Reber, adding and temporal order, short trials](results/short/).** On temporal
 order the LSTM is perfect in 3 of 3 trials (0 wrong of 2,560) and the plain RNN gets every sequence
@@ -22,7 +22,7 @@ learning.
 
 Where the LSTM sits in the story that leads to LLMs:
 [From Neural Networks to LLMs, Agents and Physical AI](https://vibhuverma17.github.io/nn2llms/#p-lstm).
-The GIF comes from `gifs/make_gifs.py` at the repo root.
+The GIF comes from `docs/gifs/make_gifs.py`.
 
 ## Quick start
 

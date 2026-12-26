@@ -8,7 +8,7 @@ sequences.
 This paper stands in for Schuster & Paliwal (1997) and Graves & Schmidhuber (2005), the original
 bidirectional RNN papers. Both test only on the TIMIT speech corpus, which is sold by the LDC.
 
-![Forward and backward LSTMs reading a sentence, then concatenated](../../../gifs/nn_to_attention/bilstm.gif)
+![Forward and backward LSTMs reading a sentence, then concatenated](../../../docs/gifs/nn_to_attention/bilstm.gif)
 
 **Results so far: [the five taggers of Table 3, one run each](results/senna/).** The paper's ranking
 reproduces on both tasks: BI-LSTM-CRF is best (93.83 chunking F1, 86.05 NER F1; paper 94.40 and
@@ -22,7 +22,7 @@ scores the whole tag sequence adds a little more.
 
 Where bidirectional networks sit in the story that leads to LLMs:
 [From Neural Networks to LLMs, Agents and Physical AI](https://vibhuverma17.github.io/nn2llms/#p-bi).
-The GIF comes from `gifs/make_gifs.py` at the repo root.
+The GIF comes from `docs/gifs/make_gifs.py`.
 
 ## Quick start
 

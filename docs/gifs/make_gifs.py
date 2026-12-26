@@ -1,10 +1,10 @@
-"""Draw the animated GIF for every part of index.html, and embed each one in the page.
+"""Draw the animated GIF for every part of docs/index.html, and embed each one in the page.
 
 GIFs are written into one folder per part of the page, matching experiments/:
-gifs/nn_to_attention/ (Part I), gifs/embeddings/ (Part II) and gifs/attention_to_llms/ (Part III).
+docs/gifs/nn_to_attention/ (Part I), docs/gifs/embeddings/ (Part II) and docs/gifs/attention_to_llms/ (Part III).
 
-    uv run --with pillow python gifs/make_gifs.py              # all GIFs
-    uv run --with pillow python gifs/make_gifs.py attention    # just one
+    uv run --with pillow python docs/gifs/make_gifs.py              # all GIFs
+    uv run --with pillow python docs/gifs/make_gifs.py attention    # just one
 
 Rerunning is safe: GIFs are overwritten and a GIF already embedded in the page is left alone.
 """

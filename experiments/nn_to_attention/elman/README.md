@@ -4,7 +4,7 @@ Jeffrey L. Elman, *Finding Structure in Time*, Cognitive Science 14, 179–211, 
 `paper/elman_1990.pdf`. It introduced the simple recurrent network: the hidden state is copied into
 "context units" and fed back in at the next step, so the network carries a memory of the past.
 
-![An RNN unrolled over four words, passing its hidden state forward](../../../gifs/nn_to_attention/rnn.gif)
+![An RNN unrolled over four words, passing its hidden state forward](../../../docs/gifs/nn_to_attention/rnn.gif)
 
 **Results so far: [all four simulations, one run](results/single-run/).** XOR, letter and word-boundary
 prediction reproduce. Nouns and verbs separate in the hidden states, but the tree is less tidy than
@@ -18,7 +18,7 @@ begin, and which words behave like nouns or verbs.
 
 Where the simple RNN sits in the story that leads to LLMs:
 [From Neural Networks to LLMs, Agents and Physical AI](https://vibhuverma17.github.io/nn2llms/#p-rnn).
-The GIF comes from `gifs/make_gifs.py` at the repo root.
+The GIF comes from `docs/gifs/make_gifs.py`.
 
 ## Quick start
 

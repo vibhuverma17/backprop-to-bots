@@ -5,7 +5,7 @@ ICLR 2015 (arXiv 2014). The paper is in `paper/bahdanau_2014.pdf`. It introduced
 of squeezing a source sentence into one vector, the decoder takes a fresh weighted average of all
 the encoder's states at every step.
 
-![Attention weights over the source words changing for each output word](../../../gifs/nn_to_attention/attention.gif)
+![Attention weights over the source words changing for each output word](../../../docs/gifs/nn_to_attention/attention.gif)
 
 **Results so far: [RNNencdec-50 vs RNNsearch-50 at laptop scale, English→French](results/mac-50/).**
 With the same size, data and 6-hour budget, RNNsearch reaches **17.3 BLEU** against the encoder–decoder's
@@ -21,7 +21,7 @@ learns word alignments with no one telling it what they are.
 
 Where attention sits in the story that leads to LLMs:
 [From Neural Networks to LLMs, Agents and Physical AI](https://vibhuverma17.github.io/nn2llms/#p-attention).
-The GIF comes from `gifs/make_gifs.py` at the repo root.
+The GIF comes from `docs/gifs/make_gifs.py`.
 
 ## Quick start
 
