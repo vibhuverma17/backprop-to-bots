@@ -20,7 +20,7 @@ evaluation, one run.
 learns word alignments with no one telling it what they are.
 
 Where attention sits in the story that leads to LLMs:
-[Before and after the Transformer](https://vibhuverma17.github.io/nn2llms/alexnet-to-llms.html#p-attention).
+[From Neural Networks to LLMs, Agents and Physical AI](https://vibhuverma17.github.io/nn2llms/#p-attention).
 The GIF comes from `gifs/make_gifs.py` at the repo root.
 
 ## Quick start

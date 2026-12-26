@@ -1,4 +1,4 @@
-"""Draw the animated GIF for every part of alexnet-to-llms.html, and embed each one in the page.
+"""Draw the animated GIF for every part of index.html, and embed each one in the page.
 
 GIFs are written into one folder per part of the page, matching experiments/:
 gifs/nn_to_attention/ (Part I), gifs/embeddings/ (Part II) and gifs/attention_to_llms/ (Part III).
@@ -20,7 +20,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = Path(__file__).resolve().parent
-PAGE = HERE.parent / "alexnet-to-llms.html"
+PAGE = HERE.parent / "index.html"
 
 W, H, S = 840, 360, 2
 BG, INK, MUTED = "#ffffff", "#1f2328", "#656d76"
@@ -45,11 +45,12 @@ def shade(color: str, f: float) -> str:
 
 
 class Frame:
-    def __init__(self, title: str, part: str, caption: str) -> None:
+    def __init__(self, title: str, caption: str, tag: str = "") -> None:
         self.img = Image.new("RGB", (W * S, H * S), BG)
         self.d = ImageDraw.Draw(self.img)
         self.text(28, 26, title, 21, INK, "lm")
-        self.text(W - 28, 26, part, 14, MUTED, "rm")
+        if tag:
+            self.text(W - 28, 26, tag, 14, MUTED, "rm")
         self.d.rounded_rectangle(self._xy(24, 302, W - 24, 346), radius=10 * S, fill="#f6f8fa", outline=IDLE_EDGE)
         size = 16
         while size > 11 and self.d.textlength(caption, font=font(size)) > (W - 80) * S:
@@ -166,7 +167,7 @@ def alexnet():
         final = active == len(ALEXNET_LAYERS)
         caption = ("The softmax over 1,000 classes · 18.2% top-5 error on ILSVRC-2012 val (1 CNN)"
                    if final else ALEXNET_LAYERS[active][4])
-        f = Frame("AlexNet (Krizhevsky, Sutskever & Hinton, 2012)", "Part 1", caption)
+        f = Frame("AlexNet (Krizhevsky, Sutskever & Hinton, 2012)", caption)
         for i, ((name, _, _, split, _), (x, h, t, dep)) in enumerate(zip(ALEXNET_LAYERS, geo)):
             color = DONE if i < active or final else ACTIVE if i == active else "#d0d7de"
             _alexnet_block(f, x, h, t, dep, color, split)
@@ -190,7 +191,7 @@ def residual():
     ]
     frames = []
     for key, caption in steps:
-        f = Frame("Residual block + normalization", "Part 2", caption)
+        f = Frame("Residual block + normalization", caption)
         fill, edge, color = hot(key == "x")
         f.box(80, 190, 64, 44, "x", fill, edge, 18, color)
         fill, edge, color = hot(key == "F")
@@ -235,7 +236,7 @@ def tokens():
              + [("done", "One learned vector per token: this is what the network actually reads")])
     frames = []
     for n, (key, caption) in enumerate(steps):
-        f = Frame("Text → tokens → embedding vectors", "Part 3", caption)
+        f = Frame("Text → tokens → embedding vectors", caption)
         f.box(237, 75, 330, 36, "unbelievably good", ACTIVE if key == "text" else IDLE,
               IDLE_EDGE, 17, "#ffffff" if key == "text" else INK)
         looked = n - 3
@@ -272,7 +273,7 @@ def rnn():
         backward = t == 4
         caption = ("Backprop through time: the gradient passes back through every step and shrinks"
                    if backward else f"Step {t + 1}: h{t + 1} = tanh(W·h{t} + U·x{t + 1}), the same W and U at every step")
-        f = Frame("Recurrent neural network, unrolled", "Part 4", caption)
+        f = Frame("Recurrent neural network, unrolled", caption)
         f.box(60, 175, 44, 34, "h0", IDLE, IDLE_EDGE, 13)
         for i, x in enumerate(xs):
             on = i == t
@@ -307,7 +308,7 @@ def lstm():
     gy, hy, xy = 230, 262, 286  # gate row, h(t-1) line, x(t) line
     frames = []
     for key, caption in steps:
-        f = Frame("Inside an LSTM cell", "Part 5", caption)
+        f = Frame("Inside an LSTM cell", caption)
         lit = {"in": [], "f": ["f"], "ig": ["i", "g"], "c": [], "o": ["o"], "flow": []}[key]
         top = 90
         cell_color = SKIP if key in ("c", "flow") else EDGE
@@ -356,7 +357,7 @@ def bilstm():
                 (("stack", 1), "Stacking: these outputs feed another BiLSTM layer for deeper features")])
     frames = []
     for n, ((mode, k), caption) in enumerate(steps):
-        f = Frame("Bidirectional LSTM", "Part 6", caption)
+        f = Frame("Bidirectional LSTM", caption)
         fwd_done = 4 if n >= 4 else (k + 1 if mode == "fwd" else 0)
         bwd_done = {"fwd": 0, "bwd": 4 - k}.get(mode, 4)
         for i, x in enumerate(xs):
@@ -406,7 +407,7 @@ def seq2seq():
              + [(("neck", 0), "Every word must squeeze through c: the bottleneck attention removes")])
     frames = []
     for (mode, k), caption in steps:
-        f = Frame("Sequence to sequence: encoder → context → decoder", "Part 7", caption)
+        f = Frame("Sequence to sequence: encoder → context → decoder", caption)
         enc_done = 2 if mode != "enc" else k + 1
         f.d.rounded_rectangle(f._xy(40, 138, 362, 282), radius=10 * S, outline=IDLE_EDGE, width=S)
         f.d.rounded_rectangle(f._xy(470, 138, 832, 282), radius=10 * S, outline=IDLE_EDGE, width=S)
@@ -473,7 +474,7 @@ def attention():
             f"Weighted sum, unit by unit → context; context + s → dense + softmax → '{word}'",
         ]
         for phase, cap in enumerate(captions):
-            f = Frame("Attention, one decoder step at a time", "Part 8", cap)
+            f = Frame("Attention, one decoder step at a time", cap)
             f.d.rounded_rectangle(f._xy(28, 58, 420, 228), radius=10 * S, outline=IDLE_EDGE, width=S)
             f.text(34, 48, "attention (scores → softmax → weighted sum)", 12, MUTED, "lm")
             f.d.rounded_rectangle(f._xy(440, 58, 580, 118), radius=10 * S, outline=IDLE_EDGE, width=S)
@@ -526,14 +527,14 @@ def transformer():
         ("emb", "Tokens become vectors; positional encodings add word order (no recurrence)"),
         ("self", "Self-attention: every token attends to every other token, all in parallel"),
         ("ffn", "A feed-forward MLP is applied to each position separately"),
-        ("res", "Every sub-layer is wrapped in a residual + LayerNorm (Part 2); the block repeats ×6"),
+        ("res", "Every sub-layer is wrapped in a residual + LayerNorm; the block repeats ×6"),
         ("mask", "Decoder self-attention is masked: a position cannot look at future tokens"),
-        ("cross", "Cross-attention: decoder queries, encoder keys and values (Part 8's attention)"),
+        ("cross", "Cross-attention: decoder queries, encoder keys and values (Bahdanau's idea)"),
         ("out", "A linear layer and softmax turn the last vector into next-token probabilities"),
     ]
     frames = []
     for key, caption in steps:
-        f = Frame('The Transformer: "Attention Is All You Need" (2017)', "Part 9", caption)
+        f = Frame('The Transformer: "Attention Is All You Need" (2017)', caption)
         for col_x, blocks, label in ((240, enc, "encoder ×6"), (600, dec, "decoder ×6")):
             for name, text, y in blocks:
                 on = key == name or (key == "res" and name in ("self", "ffn"))
@@ -566,7 +567,7 @@ def llm():
              + [("done", "Decoder-only + causal mask + next-token prediction: the recipe behind GPT-style LLMs")])
     frames = []
     for n, (key, caption) in enumerate(steps):
-        f = Frame("Decoder-only generation with a KV cache", "Part 14", caption)
+        f = Frame("Decoder-only generation with a KV cache", caption)
         gen_count = {"prefill": 0, "done": 3}.get(key, int(key[-1]) + 1 if key.startswith("gen") else 0)
         newest = 2 + gen_count if key.startswith("gen") else None
         tokens = prompt + generated[:gen_count]
@@ -604,7 +605,7 @@ def pretrain():
     ]
     frames = []
     for key, caption in steps:
-        f = Frame("Pre-training objectives", "Part 10", caption)
+        f = Frame("Pre-training objectives", caption)
         name = {"gpt": "GPT", "bert": "BERT", "t5": "T5", "all": "GPT"}[key]
         f.text(40, 115, name, 18, ACTIVE, "lm")
         f.text(40, 200, "target", 13, MUTED, "lm")
@@ -641,7 +642,7 @@ def scale():
              (3, "Attention from \"cheese =>\" looks back at the examples and copies their pattern")]
     frames = []
     for k, caption in steps:
-        f = Frame("In-context learning (GPT-3, 2020)", "Part 11", caption)
+        f = Frame("In-context learning (GPT-3, 2020)", caption)
         shown = [lines[0]] + lines[1:1 + min(k, 2)] + [lines[3]]
         for i, line in enumerate(shown):
             y = 85 + 42 * i
@@ -666,7 +667,7 @@ def laws():
         caption = (["Each curve: one model size, trained longer and longer"] * len(curves) +
                    ["The best loss at each budget lies on a straight line: a power law, L ~ C^-0.050",
                     "Chinchilla: at fixed compute, grow parameters and data together (~20 tokens per parameter)"])[k]
-        f = Frame("Scaling laws (Kaplan 2020, Chinchilla 2022)", "Part 12", caption)
+        f = Frame("Scaling laws (Kaplan 2020, Chinchilla 2022)", caption)
         f.arrow([(60, 60), (60, 270), (790, 270)], EDGE, 1, head=False)
         f.text(425, 286, "compute (log scale)", 12, MUTED)
         f.text(30, 165, "loss", 12, MUTED)
@@ -689,7 +690,7 @@ def block():
                 ("Multi-query attention (2019)", 1, "All query heads share one K/V head: 8× smaller cache, some quality lost")]
     frames = []
     for name, kv, caption in variants:
-        f = Frame(name, "Part 13", caption)
+        f = Frame(name, caption)
         qx = [140 + 80 * i for i in range(8)]
         for x in qx:
             f.box(x, 90, 50, 44, "Q", ACTIVE, IDLE_EDGE, 15, "#ffffff")
@@ -716,7 +717,7 @@ def post():
              (3, "DPO: one loss on preference pairs replaces steps 2 and 3, with no RL loop")]
     frames = []
     for k, caption in steps:
-        f = Frame("From predictor to assistant: RLHF and DPO", "Part 15", caption)
+        f = Frame("From predictor to assistant: RLHF and DPO", caption)
         for i, (name, sub) in enumerate(stages):
             x = 160 + 260 * i
             on = i == k if k < 3 else i == 0
@@ -740,12 +741,12 @@ def reason():
     question = "5 balls + 2 cans × 3 balls. How many?"
     steps_text = ["Roger started with 5 balls.", "2 cans × 3 balls = 6 balls.", "5 + 6 = 11. The answer is 11."]
     frames = []
-    f = Frame("Reasoning: chain of thought", "Part 16", "Standard prompting: one pass straight to the answer, and it is wrong")
+    f = Frame("Reasoning: chain of thought", "Standard prompting: one pass straight to the answer, and it is wrong")
     f.box(420, 90, 560, 40, question, DONE, IDLE_EDGE, 15)
     f.box(420, 190, 300, 44, "The answer is 27. (wrong)", IDLE, IDLE_EDGE, 16)
     frames.append((f.image(), 2400))
     for k in range(1, 4):
-        f = Frame("Reasoning: chain of thought", "Part 16",
+        f = Frame("Reasoning: chain of thought",
                   "Chain of thought: each written step is context for the next token" if k < 3 else
                   "Writing the steps first: 11, correct. PaLM 540B on GSM8K: 17.9% → 56.9%")
         f.box(420, 90, 560, 40, question, DONE, IDLE_EDGE, 15)
@@ -753,13 +754,13 @@ def reason():
             f.box(420, 150 + 44 * i, 400, 36, steps_text[i], ACTIVE if i == k - 1 else "#ffd8a8", IDLE_EDGE, 14,
                   "#ffffff" if i == k - 1 else INK)
         frames.append((f.image(), 2000 if k < 3 else 2600))
-    f = Frame("DeepSeek-R1: learning to reason with RL (GRPO)", "Part 16",
+    f = Frame("DeepSeek-R1: learning to reason with RL (GRPO)",
               "Sample a group of answers, reward the correct ones, push towards those better than the group mean")
     for i, ok in enumerate([True, False, True, False]):
         y = 80 + 50 * i
         f.box(250, y, 180, 38, f"answer {i + 1}", DONE, IDLE_EDGE, 14)
         f.box(420, y, 70, 38, "1" if ok else "0", ACTIVE if ok else IDLE, IDLE_EDGE, 15, "#ffffff" if ok else INK)
-        f.text(500, y, "+0.87" if ok else "−0.87", 14, ACTIVE if ok else MUTED, "lm")
+        f.text(500, y, "+1" if ok else "−1", 14, ACTIVE if ok else MUTED, "lm")
         f.arrow([(110, 155), (158, y)], EDGE, 1)
     f.box(80, 155, 110, 44, "question", IDLE, IDLE_EDGE, 14)
     f.text(640, 155, "advantage = (r − mean) / std", 14, MUTED)
@@ -778,7 +779,7 @@ def gru():
     ]
     frames = []
     for key, caption in steps:
-        f = Frame("Inside a GRU (Cho et al. 2014)", "Experiment: gru", caption)
+        f = Frame("Inside a GRU (Cho et al. 2014)", caption, "Experiment: gru")
         top, on = 95, lambda *keys: key in keys
         col = lambda *keys: ACTIVE if on(*keys) else EDGE
         f.arrow([(50, top), (800, top)], SKIP if on("out", "cmp") else EDGE, 4 if on("out", "cmp") else 2)

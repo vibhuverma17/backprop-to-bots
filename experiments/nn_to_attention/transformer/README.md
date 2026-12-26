@@ -19,7 +19,7 @@ and 70 min of evaluation, one run.
 scale. Most of the gap to the paper is model size, data and training time.
 
 Where the Transformer sits in the story that leads to LLMs:
-[Before and after the Transformer](https://vibhuverma17.github.io/nn2llms/alexnet-to-llms.html#p-bridge).
+[From Neural Networks to LLMs, Agents and Physical AI](https://vibhuverma17.github.io/nn2llms/#p-bridge).
 The GIF comes from `gifs/make_gifs.py` at the repo root.
 
 ## Quick start

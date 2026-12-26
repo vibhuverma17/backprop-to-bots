@@ -2,7 +2,7 @@
 
 From neural networks to LLMs: replications of the papers along the way.
 
-**Read the overview:** [Before and after the Transformer: from AlexNet to "Attention Is All You Need" to LLMs](https://vibhuverma17.github.io/nn2llms/alexnet-to-llms.html)
+**Read the overview:** [From Neural Networks to LLMs, Agents and Physical AI](https://vibhuverma17.github.io/nn2llms/)
 
 - **Part I:** AlexNet → Transformer, the papers below and how each one led to the next.
 - **Part II:** embeddings: word2vec, BERT, sentence embeddings and LLM embedding tables.

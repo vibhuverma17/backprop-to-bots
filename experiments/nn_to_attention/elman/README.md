@@ -17,7 +17,7 @@ lengths, seed 0, learning rate 0.1 (not given in the paper), about 30 seconds fo
 begin, and which words behave like nouns or verbs.
 
 Where the simple RNN sits in the story that leads to LLMs:
-[Before and after the Transformer](https://vibhuverma17.github.io/nn2llms/alexnet-to-llms.html#p-rnn).
+[From Neural Networks to LLMs, Agents and Physical AI](https://vibhuverma17.github.io/nn2llms/#p-rnn).
 The GIF comes from `gifs/make_gifs.py` at the repo root.
 
 ## Quick start
