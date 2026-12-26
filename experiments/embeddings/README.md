@@ -1,10 +1,39 @@
 # Part II: embeddings
 
-Replications of the papers in Part II of the [overview page](https://vibhuverma17.github.io/nn2llms/). All three have been run:
+Replications of three papers in [Part II of the page](https://vibhuverma17.github.io/nn2llms/#part-three), all run on a Mac mini. For the
+papers before them, see [Part I](../nn_to_attention/).
 
-- [word2vec](word2vec/) (Mikolov et al., 2013): skip-gram and CBOW, scored on word analogies. On text8 (50× less text than the paper) the training tricks reproduce: subsampling is faster, more negatives help. The best run gets 24% on analogies vs the paper's 61%.
-- [BERT](bert/) (Devlin et al., 2018): fine-tuning on GLUE, and fine-tuning vs frozen features for NER. Matches the paper's dev scores (SST-2 92.8 vs 92.7); without pre-training the same network loses 11–12 points.
-- [Sentence-BERT](sbert/) (Reimers & Gurevych, 2019): sentence embeddings, scored on STS benchmarks. NLI training lifts BERT's averaged vectors from 52.6 to 73.4 (paper 74.9); STSb training gives 84.3 (paper 84.7).
+## [word2vec](word2vec/) (Mikolov et al., 2013)
+
+**Idea:** learn a vector for each word by predicting its neighbours; similar words end up close
+together, and some relations become directions.
+
+**Our result:** the best run gets 24.0% on word analogies, against the paper's 61% on about 50× more
+text. The training tricks reproduce: subsampling makes training 1.7× faster, and 15 negative samples
+beat 5. Skip-gram's lead on semantic questions does not.
+
+[Code and full results](word2vec/) · [Explained on the page](https://vibhuverma17.github.io/nn2llms/#p-w2v)
+
+## [BERT](bert/) (Devlin et al., 2018)
+
+**Idea:** pre-train an encoder on masked words, so each token's vector depends on its whole sentence,
+then fine-tune it for each task.
+
+**Our result:** starting from the released weights, fine-tuning matches the paper's dev scores (SST-2:
+92.8 against 92.7). The same network without pre-training loses 11–12 points. For NER, frozen features
+come within a point of fine-tuning (94.4 against 95.2 F1).
+
+[Code and full results](bert/) · [Explained on the page](https://vibhuverma17.github.io/nn2llms/#p-bert)
+
+## [Sentence-BERT](sbert/) (Reimers & Gurevych, 2019)
+
+**Idea:** fine-tune BERT on sentence pairs so that one vector per sentence can be compared with cosine
+similarity.
+
+**Our result:** training on NLI pairs lifts the average STS score of BERT's averaged vectors from 52.6
+to 73.4 (paper: 74.9). Training on STSb gives 84.3 (paper: 84.7).
+
+[Code and full results](sbert/) · [Explained on the page](https://vibhuverma17.github.io/nn2llms/#p-sent)
 
 ## Papers without an experiment
 

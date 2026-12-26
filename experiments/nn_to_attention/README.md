@@ -1,3 +1,85 @@
-# Part I: neural networks to attention
+# Part I: AlexNet → Transformer
 
-Replications of the papers in Part I of the [overview page](https://vibhuverma17.github.io/nn2llms/), from AlexNet to the Transformer. See the [root README](../../README.md) for one line on each.
+Replications of the eight main papers in [Part I of the page](https://vibhuverma17.github.io/nn2llms/#part-one). Each entry gives the
+paper's idea, then what happened when we ran it on a Mac mini. For Part II, see
+[embeddings](../embeddings/).
+
+## [AlexNet](alexnet/) (Krizhevsky, Sutskever & Hinton, 2012)
+
+![AlexNet architecture, animated layer by layer](../../docs/gifs/nn_to_attention/alexnet.gif)
+
+**Idea:** A big, deep CNN trained on GPUs with ReLU, dropout and data augmentation beats hand-engineered vision features by a wide margin: scale plus data plus compute wins.
+
+**Our result:** On Imagenette (10 ImageNet classes), 18.2% top-1 error against 49.6% for LeNet-5 trained the same way. Dropout and overlapping pooling clearly help; local response normalization and PCA colour noise are too small to show at this scale.
+
+[Code and full results](alexnet/) · [Explained on the page](https://vibhuverma17.github.io/nn2llms/#p-alexnet)
+
+## [ResNet on CIFAR-10](resnet/) (He, Zhang, Ren & Sun, 2015)
+
+![A residual block: x goes through F and around it on a skip path](../../docs/gifs/nn_to_attention/residual.gif)
+
+**Idea:** Deeper isn't automatically better: a plain 56-layer net trains worse than a 20-layer one, and identity skip connections (F(x) + x) fix it.
+
+**Our result:** In a short run (10k of 64k iterations), training error is 42.9% for plain-56 against 14.1% for plain-20. With shortcuts it is 11.2% and 11.5%.
+
+[Code and full results](resnet/) · [Explained on the page](https://vibhuverma17.github.io/nn2llms/#p-deep)
+
+## [Elman RNN](elman/) (Elman, 1990)
+
+![An RNN unrolled over four words, passing its hidden state forward](../../docs/gifs/nn_to_attention/rnn.gif)
+
+**Idea:** Feeding the hidden state back in gives a network memory, and predicting the next item alone is enough to discover word boundaries and word classes.
+
+**Our result:** XOR over time, letter prediction and word boundaries reproduce. Nouns and verbs separate in the hidden states, but less tidily than in the paper.
+
+[Code and full results](elman/) · [Explained on the page](https://vibhuverma17.github.io/nn2llms/#p-rnn)
+
+## [LSTM](lstm/) (Hochreiter & Schmidhuber, 1997)
+
+![An LSTM cell's gates acting in turn on the cell state](../../docs/gifs/nn_to_attention/lstm.gif)
+
+**Idea:** An additive cell state keeps the error signal from vanishing, so the network can link events more than 1,000 steps apart where a plain RNN fails.
+
+**Our result:** Tested over tens of steps, not 1,000. Temporal order (symbols about 40 steps apart): 0 of 2,560 wrong, where the plain RNN gets every sequence wrong. Adding problem (100 steps): 3–8 wrong against 2,157. Embedded Reber did not reproduce (0 of 3 trials), because without a forget gate the cell state drifts.
+
+[Code and full results](lstm/) · [Explained on the page](https://vibhuverma17.github.io/nn2llms/#p-lstm)
+
+## [GRU](gru/) (Chung, Gulcehre, Cho & Bengio, 2014)
+
+![A GRU cell: reset gate, candidate, update gate, then the blended new state](../../docs/gifs/nn_to_attention/gru.gif)
+
+**Idea:** The paper finds that at the same parameter budget, gated units beat the tanh RNN, and the simpler GRU holds its own against the LSTM.
+
+**Our result:** On JSB Chorales the GRU is best (test NLL 8.49), but the LSTM (8.53) and tanh RNN (8.54) are within noise of it, so the paper's gap over tanh does not show here.
+
+[Code and full results](gru/) · [Explained on the page](https://vibhuverma17.github.io/nn2llms/#p-lstm)
+
+## [Attention](attention/) (Bahdanau, Cho & Bengio, 2014)
+
+![Attention weights over the source words changing for each output word](../../docs/gifs/nn_to_attention/attention.gif)
+
+**Idea:** Squeezing a sentence into one vector breaks on long inputs; letting the decoder look back at every source word fixes it and learns alignments for free.
+
+**Our result:** English→French at laptop scale: 17.3 BLEU with attention, 4.8 without (paper: 26.75 and 17.82). Only the model without attention collapses on long sentences.
+
+[Code and full results](attention/) · [Explained on the page](https://vibhuverma17.github.io/nn2llms/#p-attention)
+
+## [BiLSTM-CRF](bilstm/) (Huang, Xu & Yu, 2015)
+
+![Forward and backward LSTMs reading a sentence, then concatenated](../../docs/gifs/nn_to_attention/bilstm.gif)
+
+**Idea:** Reading a sentence in both directions gives every word its full context, and a CRF on top that scores the whole tag sequence helps further.
+
+**Our result:** The paper's ranking reproduces on both tasks: BiLSTM-CRF is best, with 93.83 chunking F1 and 86.05 NER F1 (paper: 94.40 and 84.74).
+
+[Code and full results](bilstm/) · [Explained on the page](https://vibhuverma17.github.io/nn2llms/#p-bi)
+
+## [Transformer](transformer/) (Vaswani et al., 2017)
+
+![The Transformer's encoder and decoder sub-layers lighting up in order](../../docs/gifs/nn_to_attention/transformer.gif)
+
+**Idea:** Recurrence isn't needed: attention alone translates better, trains in parallel, and puts any two tokens one step apart, the design LLMs are built on.
+
+**Our result:** English→German at laptop scale: 18.5 BLEU with 9.6M parameters and a tenth of the paper's training tokens (paper: 27.3 with 65M parameters). It was still improving when it stopped.
+
+[Code and full results](transformer/) · [Explained on the page](https://vibhuverma17.github.io/nn2llms/#p-bridge)
