@@ -48,13 +48,13 @@ differently: tanh ends at 9.3, GRU at 10.8, LSTM at 11.2. The gates start out ha
 larger updates to learn when to open. The full list of 30 runs is in `train.log`.
 
 **4. Per second, the plain RNN learns fastest early on** (right panel). The paper's Fig. 2 makes the
-same point: tanh is cheapest per step. GRU reaches the same validation NLL as the LSTM sooner
-than the LSTM does, both per epoch and per second, and stops early at epoch 91 where the
-LSTM runs to 147. That matches the paper's view that the GRU is at least as good as the LSTM and
+same point: tanh is cheapest per step. GRU gets below 8.6 a
+little sooner than the LSTM (epoch 44 against 49). Both have their best validation score at epoch 91
+and stop at 111. That fits the paper's view that the GRU is at least as good as the LSTM and
 simpler.
 
-Not reproduced: Nottingham, MuseData and Piano-midi (the original host is offline and there's no
-verified mirror of the split), and the Ubisoft speech datasets (never released).
+Nottingham, MuseData and Piano-midi are in [`gru.ipynb`](../../gru.ipynb), from a public copy of the
+data. The Ubisoft speech datasets were never released.
 
 ## Files
 
