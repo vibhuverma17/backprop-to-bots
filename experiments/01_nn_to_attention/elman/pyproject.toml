@@ -3,7 +3,15 @@ name = "elman-1990-replication"
 version = "0.1.0"
 description = "Replication of Elman (1990), Finding Structure in Time"
 requires-python = ">=3.10"
-dependencies = ["numpy>=1.26", "scipy>=1.11", "matplotlib>=3.8"]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "matplotlib>=3.8",
+    "jupyterlab>=4.6.7",
+    "torch>=2.5",
+    "tensorflow>=2.18",
+    "keras>=3",
+]
 
 [tool.uv]
 package = false
