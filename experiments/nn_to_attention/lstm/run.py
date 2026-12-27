@@ -1,6 +1,6 @@
 """Hochreiter & Schmidhuber (1997), "Long Short-Term Memory": Experiments 1, 4 and 6.
 
-    uv run python run.py reproduce reber order-6a adding-100      # the quick ones (minutes to ~1 h)
+    uv run python run.py reproduce reber order-6a adding-100      # three of the paper's tasks
     uv run python run.py reproduce adding-1000 --batch 32         # long lags: batching saves hours
     uv run python run.py reproduce adding-100-rnn order-6a-rnn    # plain-RNN controls that should fail
     uv run python run.py report

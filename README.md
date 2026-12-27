@@ -1,7 +1,7 @@
 # nn2llms
 
-From neural networks to LLMs, agents and physical AI: one illustrated page that tells the story, and
-small replications of the papers behind it, all run on a Mac mini.
+One illustrated page tells the story from neural networks to LLMs, agents and physical AI. Small
+replications of 11 of the papers behind it come with it, all run on a Mac mini.
 
 **Read the page: [From Neural Networks to LLMs, Agents and Physical AI](https://vibhuverma17.github.io/nn2llms/)**
 
@@ -54,7 +54,8 @@ uv run python run.py reproduce    # about 30 seconds on a CPU
 uv run python run.py report
 ```
 
-The others follow the same pattern; their exact commands, run times and downloads are in each project's README.
+The others follow the same pattern. Each project's README has its commands, run times and downloads.
+The page has the same commands in its "Run it yourself" boxes.
 
 ## Layout
 

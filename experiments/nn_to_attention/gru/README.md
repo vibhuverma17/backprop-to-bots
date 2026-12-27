@@ -30,7 +30,7 @@ The GIF comes from `docs/gifs/make_gifs.py`.
 
 ```bash
 uv sync
-uv run python run.py reproduce     # 3 units x 10 learning rates; roughly 1-2 h on a CPU (estimate)
+uv run python run.py reproduce     # 3 units x 10 learning rates, about 1 h on a CPU
 uv run python run.py report        # Table 2 next to ours, plus Fig. 2 learning curves in runs/
 ```
 

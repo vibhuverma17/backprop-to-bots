@@ -1,3 +1,3 @@
 # Part II GIFs
 
-Animations for Part II (embeddings) of the overview page will go here. None yet; `../make_gifs.py` writes them.
+There are no animations for Part II (embeddings) yet. `../make_gifs.py` will write them here.

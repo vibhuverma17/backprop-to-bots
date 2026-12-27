@@ -19,12 +19,9 @@ from bilstm.data import load, load_senna, normalize
 from bilstm.model import KINDS
 from bilstm.train import Vocab, train
 
+# Table 3 (Senna embeddings, word features only): POS accuracy, chunking F1, NER F1
 TABLE3 = {"lstm": (94.63, 90.11, 75.31), "bilstm": (96.04, 93.80, 83.52), "crf": (94.23, 85.34, 77.41),
           "lstm-crf": (95.62, 93.13, 81.45), "bilstm-crf": (96.11, 94.40, 84.74)}
-TABLE2 = {"lstm": ((97.10, 92.88, 79.82), (97.29, 92.99, 83.74)), "bilstm": ((97.30, 93.64, 81.11), (97.40, 93.92, 85.17)),
-          "crf": ((97.30, 93.69, 83.02), (97.45, 93.83, 86.13)), "lstm-crf": ((97.45, 93.80, 84.10), (97.54, 94.27, 88.36)),
-          "bilstm-crf": ((97.43, 94.13, 84.26), (97.55, 94.46, 88.83))}
-TASK_COLUMN = {"chunking": 1, "ner": 2}
 
 
 def embeddings_for(kind: str, data: dict, root: Path) -> tuple[Vocab, torch.Tensor]:

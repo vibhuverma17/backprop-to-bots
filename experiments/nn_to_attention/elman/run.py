@@ -1,6 +1,6 @@
 """Elman (1990), "Finding Structure in Time": the four simulations.
 
-    uv run python run.py reproduce                 # all four, ~5-10 min on a CPU
+    uv run python run.py reproduce                 # all four, about 30 seconds on a CPU
     uv run python run.py reproduce xor letters     # a subset
     uv run python run.py report
 """

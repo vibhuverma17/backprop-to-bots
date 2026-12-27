@@ -9,7 +9,7 @@ papers before them, see [Part I](../nn_to_attention/).
 together, and some relations become directions.
 
 **Our result:** the best run gets 24.0% on word analogies, against the paper's 61% on about 50× more
-text. The training tricks reproduce: subsampling makes training 1.7× faster, and 15 negative samples
+text. The training tricks reproduce. Subsampling makes training 1.7× faster, and 15 negative samples
 beat 5. Skip-gram's lead on semantic questions does not.
 
 [Code and full results](word2vec/) · [Explained on the page](https://vibhuverma17.github.io/nn2llms/#p-w2v)
@@ -39,6 +39,6 @@ to 73.4 (paper: 74.9). Training on STSb gives 84.3 (paper: 84.7).
 
 | Paper | Why no experiment |
 |---|---|
-| RoBERTa (Liu et al., 2019) | It's BERT retrained with more data and compute, so there's no new idea to replicate at our scale. |
+| RoBERTa (Liu et al., 2019) | It is BERT retrained with more data and compute, so there is no new idea to replicate at our scale. |
 | Matryoshka (Kusupati et al., 2022) | It needs large models and a lot of data to train, beyond a Mac mini. |
 | E5-Mistral (Wang et al., 2024) | It fine-tunes a 7B-parameter LLM, far too big to run here. Part 13 may get a small look at GPT-2's embedding table instead. |

@@ -9,12 +9,11 @@ import time
 import numpy as np
 import torch
 from torch import nn
-from contextlib import nullcontext
-
 from transformers import AutoTokenizer, BertConfig, BertModel, get_linear_schedule_with_warmup
 
 from bert.data import GLUE
 from bert.metrics import MAIN, glue_score
+from bert.runtime import amp
 
 
 class Classifier(nn.Module):
@@ -52,11 +51,6 @@ def predict(model, rows, tok, task: str, device: str) -> np.ndarray:
         out.append(logits[:, 0] if task == "stsb" else logits.argmax(1).float())
     model.train()
     return torch.cat(out).numpy()
-
-
-def amp(device: str):
-    """bfloat16 mixed precision on GPUs (about 30% faster here); weights and optimizer stay float32."""
-    return torch.autocast(device, dtype=torch.bfloat16) if device in ("mps", "cuda") else nullcontext()
 
 
 def finetune(task: str, data: dict, *, name: str, lr: float, epochs: int, batch: int, device: str,

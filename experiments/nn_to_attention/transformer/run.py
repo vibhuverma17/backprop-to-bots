@@ -16,7 +16,7 @@ import json
 from pathlib import Path
 
 from transformer.config import PRESETS, TABLE3, make_config
-from transformer.data import PAD, load
+from transformer.data import BOS, PAD, load
 from transformer.evaluate import bleu, load_model
 from transformer.train import dev_perplexity, select_device, train
 
@@ -92,7 +92,7 @@ def main() -> None:
         pad = bpe.token_to_id(PAD)
         last = load_model(cfg, out / name, bpe.get_vocab_size(), pad, device, average=1)
         r = {"params": sum(q.numel() for q in last.parameters()) / 1e6,
-             "dev_ppl": dev_perplexity(last, data["valid"], pad, bpe.token_to_id("<s>"), device, cfg.micro_tokens),
+             "dev_ppl": dev_perplexity(last, data["valid"], pad, bpe.token_to_id(BOS), device, cfg.micro_tokens),
              "dev_bleu": bleu(last, data["valid"], text["valid"], bpe, cfg, device, args.limit)["bleu"]}
         if name in ("base", "big"):
             averaged = load_model(cfg, out / name, bpe.get_vocab_size(), pad, device, average=cfg.average_last)

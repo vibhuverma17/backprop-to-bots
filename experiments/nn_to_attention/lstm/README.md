@@ -28,14 +28,16 @@ The GIF comes from `docs/gifs/make_gifs.py`.
 
 ```bash
 uv sync
-uv run python run.py reproduce reber order-6a adding-100       # roughly 30 min to a few hours
+uv run python run.py reproduce reber order-6a adding-100       # three of the paper's tasks
 uv run python run.py reproduce adding-100-rnn order-6a-rnn     # the controls: should fail
 uv run python run.py reproduce adding-1000 --batch 32          # long lags: batching saves many hours
-uv run python run.py reproduce adding-100 --budget 300000       # cap sequences per trial (failed trials are still tested)
+uv run python run.py reproduce adding-100 --budget 300000       # cap the sequences per trial
 uv run python run.py report
 ```
 
-The run times above are estimates. CPU is fastest for these tiny networks.
+A trial took about 80 s for `reber` (100k sequences), 1.5–4 min for `order-6a`, 28 min for `adding-100`
+capped at 300k sequences, and 10 min for each control. A trial that reaches its cap counts as failed
+but is still tested. CPU is fastest for these tiny networks.
 
 ## What is reproduced
 

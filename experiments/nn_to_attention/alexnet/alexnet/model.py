@@ -62,7 +62,7 @@ class AlexNet(nn.Module):
         self.reset_parameters(init)
 
     @classmethod
-    def from_config(cls, cfg: ModelConfig) -> "AlexNet":
+    def from_config(cls, cfg: ModelConfig) -> AlexNet:
         return cls(**{k: v for k, v in asdict(cfg).items() if k != "arch"})
 
     def reset_parameters(self, init: str = "paper") -> None:
@@ -111,8 +111,7 @@ def build_model(cfg: Config, device: torch.device) -> nn.Module:
     if cfg.model.arch == "lenet5":
         model = LeNet5(cfg.model.num_classes).to(device)
     elif cfg.model.arch == "alexnet":
-        params = {k: v for k, v in asdict(cfg.model).items() if k != "arch"}
-        model = AlexNet(**params).to(device)
+        model = AlexNet.from_config(cfg.model).to(device)
     else:
         raise ValueError(f"Unknown model.arch {cfg.model.arch!r}; expected 'alexnet' or 'lenet5'")
     if cfg.train.channels_last:

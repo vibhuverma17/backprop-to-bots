@@ -5,8 +5,18 @@ Understanding*, arXiv:1810.04805, 2018 (`paper/devlin_2018.pdf`). Pre-training B
 4 days on 16 TPUs, so this experiment starts from the released BERT-base and reproduces what the
 paper does with it.
 
-**Status: run.** On the GPU of an M-series Mac mini, bfloat16: GLUE took about 3 h (SST-2 alone
-2 h), NER about 1.5 h. Numbers are in `results/results.json`; the full report is `results/report.txt`.
+**Results so far: [five GLUE tasks and CoNLL-2003 NER](results/report.txt).** Fine-tuning matches the
+paper's dev scores (SST-2: 92.8 against 92.7). The same network without pre-training loses 11–12 points.
+For NER, frozen features come within a point of fine-tuning (94.4 against 95.2 F1).
+
+**Setup:** M-series Mac mini, GPU, bfloat16, one seed. GLUE took about 3 h, of which SST-2 was 2 h. NER
+took about 1.5 h. The numbers are in `results/results.json`.
+
+**In short:** pre-training does most of the work. A small model on top of a frozen BERT does nearly as
+well as training all of BERT.
+
+Where BERT sits in the story that leads to LLMs:
+[From Neural Networks to LLMs, Agents and Physical AI](https://vibhuverma17.github.io/nn2llms/#p-bert).
 
 ## Quick start
 
@@ -80,7 +90,5 @@ train a two-layer BiLSTM on the chosen layers.
 | The best feature-based variant is close to fine-tuning | Reproduced: 94.4 vs 95.2 (paper 96.1 vs 96.4) |
 | Concatenating the last four layers is the best feature-based variant | Not reproduced: weighted sum of the last four is best; the five upper-layer variants are within 0.7 |
 
-**What to take from it.** BERT's frozen features are already nearly as good as fine-tuning the
-whole network: an extra model can sit on top of a fixed BERT and lose little. Our NER scores are about
-1 point below the paper's, which used document context (Sec. 5.3) and a tuned tagger; we tag
-sentence by sentence.
+**Why the NER scores are lower.** Ours are about 1 point below the paper's for fine-tuning. The paper
+used document context (Sec. 5.3) and a tuned tagger. We tag sentence by sentence.

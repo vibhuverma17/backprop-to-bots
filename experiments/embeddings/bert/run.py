@@ -13,11 +13,10 @@ import argparse
 import json
 from pathlib import Path
 
-import torch
-
 from bert import glue as glue_mod
 from bert import ner as ner_mod
 from bert.data import GLUE, load_conll2003, load_glue
+from bert.runtime import select_device
 
 # Table 1 (GLUE test server) for BERT-base, and dev scores where the paper gives them (Tables 5 and 6).
 PAPER_TEST = {"rte": 66.4, "mrpc": 88.9, "stsb": 85.8, "cola": 52.1, "sst2": 93.5}
@@ -29,58 +28,66 @@ PAPER_NER = {"finetune": (96.4, 92.4), "embeddings": 91.0, "second_to_last": 95.
 LRS = [5e-5, 4e-5, 3e-5, 2e-5]
 
 
-def device() -> str:
-    return "mps" if torch.backends.mps.is_available() else "cuda" if torch.cuda.is_available() else "cpu"
+def pretrained_runs(runs: dict) -> dict:
+    """One task's runs by learning rate, without the run from random weights."""
+    return {k: v for k, v in runs.items() if k != "scratch"}
+
+
+def best_run(runs: dict) -> dict:
+    return max(pretrained_runs(runs).values(), key=lambda r: r["main"])
+
+
+def f1_pair(r: dict | None) -> str:
+    return f"{r['dev_f1']:.1f} ({r['test_f1']:.1f})" if r else "not run"
 
 
 def report(res: dict) -> str:
     L = ["Devlin et al. (2018) replication report: BERT-base (uncased for GLUE, cased for NER)", "",
          "GLUE: fine-tuning, batch 32, 3 epochs, best of 4 learning rates on dev (Sec. 4.1)",
-         f"{'Task':6s} {'Metric':15s} {'Paper test':>10s} {'Paper dev':>10s} {'Ours dev':>9s} {'best lr':>8s}"
+         f"{'Task':6s} {'Metric':15s} {'Paper test':>10s} {'Paper dev':>10s} {'Ours dev':>11s} {'best lr':>8s}"
          f"  {'all lrs (dev)':28s} {'no pre-training':>15s}"]
+    glue = res.get("glue", {})
     for task in GLUE:
-        runs = res.get("glue", {}).get(task, {})
-        pre = {k: v for k, v in runs.items() if not k.startswith("scratch")}
+        runs = glue.get(task, {})
+        pre = pretrained_runs(runs)
         if pre:
-            best = max(pre.values(), key=lambda r: r["main"])
-            ours = f"{best['main']:9.1f} {best['lr']:8.0e}"
+            best = best_run(runs)
+            score = f"{best['main']:.1f}"
             if task == "mrpc":
-                ours = f"{best['dev']['f1']:5.1f} ({best['dev']['accuracy']:.1f})"[:9].rjust(9) + f" {best['lr']:8.0e}"
+                score += f" ({best['dev']['accuracy']:.1f})"
+            ours = f"{score:>11s} {best['lr']:8.0e}"
             all_lrs = " ".join(f"{pre[k]['main']:.1f}" for k in sorted(pre, key=float, reverse=True))
         else:
-            ours, all_lrs = f"{'not run':>9s} {'':8s}", ""
-        scratch = runs.get("scratch")
+            ours, all_lrs = f"{'not run':>11s} {'':8s}", ""
+        scratch = f"{runs['scratch']['main']:.1f}" if "scratch" in runs else "—"
         dev = f"{PAPER_DEV[task]:10.1f}" if task in PAPER_DEV else f"{'—':>10s}"
-        L.append(f"{task:6s} {METRIC[task]:15s} {PAPER_TEST[task]:10.1f} {dev} {ours}  {all_lrs:28s} "
-                 f"{(f'{scratch['main']:.1f}' if scratch else '—'):>15s}")
-    if "mrpc" in res.get("glue", {}):
+        L.append(f"{task:6s} {METRIC[task]:15s} {PAPER_TEST[task]:10.1f} {dev} {ours}  {all_lrs:28s} {scratch:>15s}")
+    if "mrpc" in glue:
         L.append("  (paper dev for MRPC is accuracy; ours shows F1 then accuracy)")
     ner = res.get("ner", {})
     L += ["", "CoNLL-2003 NER (Table 7): dev F1 (test F1)", f"{'System':28s} {'Paper':>14s} {'Ours':>16s}"]
     ft = ner.get("finetune")
-    L.append(f"{'Fine-tuning':28s} {'96.4 (92.4)':>14s} "
-             f"{(f'{ft['dev_f1']:.1f} ({ft['test_f1']:.1f})' if ft else 'not run'):>16s}")
+    L.append(f"{'Fine-tuning':28s} {'96.4 (92.4)':>14s} {f1_pair(ft):>16s}")
     for v in ner_mod.FEATURES:
-        r = ner.get(v)
-        L.append(f"{'Feature: ' + v:28s} {PAPER_NER[v]:14.1f} "
-                 f"{(f'{r['dev_f1']:.1f} ({r['test_f1']:.1f})' if r else 'not run'):>16s}")
+        L.append(f"{'Feature: ' + v:28s} {PAPER_NER[v]:14.1f} {f1_pair(ner.get(v)):>16s}")
     claims = []
-    g = res.get("glue", {})
-    if all(t in g for t in GLUE):
-        pairs = [(t, max(v["main"] for k, v in g[t].items() if not k.startswith("scratch"))) for t in GLUE]
+    if all(t in glue for t in GLUE):
+        # MRPC is compared with the test score: its paper dev score is accuracy, ours is F1
+        paper = {t: PAPER_TEST[t] if t == "mrpc" else PAPER_DEV.get(t, PAPER_TEST[t]) for t in GLUE}
+        ours = {t: best_run(glue[t])["main"] for t in GLUE}
         claims.append(("Fine-tuned BERT-base is within 3 points of the paper on every task",
-                       all(abs(s - (PAPER_DEV.get(t, PAPER_TEST[t]) if t != "mrpc" else PAPER_TEST[t])) < 3 or
-                           s > PAPER_TEST[t] for t, s in pairs)))
-    if any("scratch" in v for v in g.values()):
+                       all(abs(ours[t] - paper[t]) < 3 or ours[t] > PAPER_TEST[t] for t in GLUE)))
+    with_scratch = [runs for runs in glue.values() if "scratch" in runs]
+    if with_scratch:
         claims.append(("Pre-training is what matters: the same network from scratch is far worse",
-                       all(max(v["main"] for k, v in runs.items() if not k.startswith("scratch")) - runs["scratch"]["main"] > 5
-                           for runs in g.values() if "scratch" in runs)))
+                       all(best_run(runs)["main"] - runs["scratch"]["main"] > 5 for runs in with_scratch)))
     feat = {k: v for k, v in ner.items() if k in ner_mod.FEATURES}
     if ft and len(feat) == len(ner_mod.FEATURES):
         best = max(feat.values(), key=lambda r: r["dev_f1"])
         claims.append(("Concat-last-four is the best feature-based variant", best["variant"] == "concat_last_four"))
         claims.append(("Best feature-based variant is within ~1 F1 of fine-tuning", ft["dev_f1"] - best["dev_f1"] < 1.0))
-        claims.append(("Embeddings alone are clearly the worst", min(feat.values(), key=lambda r: r["dev_f1"])["variant"] == "embeddings"))
+        worst = min(feat.values(), key=lambda r: r["dev_f1"])
+        claims.append(("Embeddings alone are clearly the worst", worst["variant"] == "embeddings"))
     if claims:
         L += ["", "Paper's claims:"] + [f"  {c:72s} {'REPRODUCED' if ok else 'NOT reproduced'}" for c, ok in claims]
     return "\n".join(L)
@@ -107,7 +114,7 @@ def main() -> None:
     f = out / "results.json"
     res = json.loads(f.read_text()) if f.exists() else {}
     save = lambda: f.write_text(json.dumps(res, indent=2))
-    dev = device()
+    dev = select_device()
     if args.cmd == "glue":
         for task in args.tasks:
             data = load_glue(task)
@@ -120,8 +127,8 @@ def main() -> None:
                 runs[str(lr)] = glue_mod.finetune(task, data, name="bert-base-uncased", lr=lr, epochs=args.epochs,
                                                   batch=32, device=dev, seed=args.seed)
                 save()
-            if task in (args.scratch or []) and "scratch" not in runs:
-                lr = max((v for k, v in runs.items() if not k.startswith("scratch")), key=lambda r: r["main"])["lr"]
+            if task in args.scratch and "scratch" not in runs:
+                lr = best_run(runs)["lr"]
                 print(f"  no pre-training (random init), lr {lr:.0e}")
                 runs["scratch"] = glue_mod.finetune(task, data, name="bert-base-uncased", lr=lr, epochs=args.epochs,
                                                     batch=32, device=dev, seed=args.seed, pretrained=False)

@@ -28,7 +28,7 @@ The GIF comes from `docs/gifs/make_gifs.py`.
 
 ```bash
 uv sync
-uv run python run.py reproduce                      # 2 tasks x 5 models (estimate: 1-2 h on a CPU)
+uv run python run.py reproduce                      # 2 tasks x 5 models, about 1 h on a CPU
 uv run python run.py reproduce --embeddings random  # extra: without pre-trained embeddings
 uv run python run.py report
 ```

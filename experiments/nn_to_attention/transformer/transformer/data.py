@@ -50,8 +50,10 @@ def prepare(cfg: Config) -> Path:
     for name, pairs in splits.items():
         src_ids = [e.ids for e in bpe.encode_batch([en for en, _ in pairs])]
         tgt_ids = [e.ids for e in bpe.encode_batch([de for _, de in pairs])]
-        keep = lambda a, b: name != "train" or (0 < len(a) < cfg.max_len and 0 < len(b) < cfg.max_len)
-        torch.save([(a + [eos], b + [eos]) for a, b in zip(src_ids, tgt_ids) if keep(a, b)], out / f"{name}.pt")
+        ids = list(zip(src_ids, tgt_ids))
+        if name == "train":
+            ids = [(a, b) for a, b in ids if 0 < len(a) < cfg.max_len and 0 < len(b) < cfg.max_len]
+        torch.save([(a + [eos], b + [eos]) for a, b in ids], out / f"{name}.pt")
         if name != "train":
             (out / f"{name}.moses.json").write_text(json.dumps(pairs))
     return out

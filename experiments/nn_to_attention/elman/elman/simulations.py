@@ -133,7 +133,7 @@ def sentences(out: Path, rng: np.random.Generator, lr: float, log=print) -> dict
     likelihood = tasks.successor_likelihoods(sents)
     dist_actual = np.linalg.norm(y - x[1:], axis=1)
     dist_like = np.linalg.norm(y - likelihood, axis=1)
-    rms_like = np.sqrt(((y - likelihood) ** 2).mean(axis=1))
+    rms_like = _rms(y, likelihood)
     cosine = (y * likelihood).sum(1) / (np.linalg.norm(y, axis=1) * np.linalg.norm(likelihood, axis=1))
 
     vectors = _word_vectors(net, sents)

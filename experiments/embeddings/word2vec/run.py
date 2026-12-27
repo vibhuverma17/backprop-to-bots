@@ -2,7 +2,7 @@
 "Distributed Representations of Words and Phrases and their Compositionality": skip-gram vs CBOW, and
 negative sampling with and without subsampling, on text8, scored on the word-analogy test set.
 
-    uv run python run.py reproduce          # 5 runs, ~1-2 h on a CPU (estimate)
+    uv run python run.py reproduce          # 5 runs, about 4 h on a CPU
     uv run python run.py reproduce --runs sg-neg5-sub cbow-neg5-sub
     uv run python run.py report
 """

@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
 import matplotlib
@@ -15,6 +14,11 @@ from attention.data import BOS, EOS, UNK, Vocab  # noqa: E402
 from attention.model import Seq2Seq  # noqa: E402
 
 
+def _repeat(t: torch.Tensor, k: int) -> torch.Tensor:
+    """Repeat a (time, 1, features) tensor for the k live hypotheses."""
+    return t.expand(-1, k, -1)
+
+
 @torch.no_grad()
 def beam_search(model: Seq2Seq, src_ids: list[int], tgt: Vocab, beam: int, device, ban_unk: bool = False,
                 max_len: int = 100) -> tuple[list[int], torch.Tensor]:
@@ -25,10 +29,9 @@ def beam_search(model: Seq2Seq, src_ids: list[int], tgt: Vocab, beam: int, devic
     done = []
     for _ in range(max_len):
         k = len(seqs)
-        expand = lambda t: t.expand(t.shape[0], k, *t.shape[2:]) if t is not None and t.dim() == 3 else t
-        enc_k = expand(enc) if model.attend else enc.expand(k, -1)
-        logits, s_new, a = model.step(torch.tensor([q[-1] for q in seqs], device=device), s,
-                                      enc_k, expand(keys), mask.expand(-1, k))
+        enc_k, keys_k = (_repeat(enc, k), _repeat(keys, k)) if model.attend else (enc.expand(k, -1), None)
+        last = torch.tensor([q[-1] for q in seqs], device=device)
+        logits, s_new, a = model.step(last, s, enc_k, keys_k, mask.expand(-1, k))
         logp = torch.log_softmax(logits, dim=-1)
         if ban_unk:
             logp[:, tgt.index[UNK]] = float("-inf")
@@ -61,15 +64,16 @@ def evaluate(cfg: Config, checkpoint: Path, data: dict, src: Vocab, tgt: Vocab, 
     model.load_state_dict(torch.load(checkpoint, map_location=device)["model"])
     model.eval()
     test = data["test"][:limit] if limit else data["test"]
-    hyps, hyps_nounk, refs, keep, examples = [], [], [], [], []
-    for k, (en, fr) in enumerate(test):
+    hyps, refs, hyps_nounk, refs_nounk, examples = [], [], [], [], []
+    for en, fr in test:
         ids, attn = beam_search(model, src.encode(en), tgt, cfg.beam, device)
         hyps.append(" ".join(tgt.decode(ids)))
         refs.append(" ".join(fr))
         clean = not src.has_unk(en) and not tgt.has_unk(fr)
-        keep.append(clean)
-        hyps_nounk.append(" ".join(tgt.decode(beam_search(model, src.encode(en), tgt, cfg.beam, device, ban_unk=True)[0]))
-                          if clean else "")
+        if clean:
+            ids_nounk, _ = beam_search(model, src.encode(en), tgt, cfg.beam, device, ban_unk=True)
+            hyps_nounk.append(" ".join(tgt.decode(ids_nounk)))
+            refs_nounk.append(" ".join(fr))
         if len(examples) < 4 and 10 <= len(en) <= 25 and attn.numel():
             examples.append({"src": en + ["</s>"], "out": tgt.decode(ids) + ["</s>"], "attn": attn.tolist()})
     bleu = lambda h, r: sacrebleu.corpus_bleu(h, [r], tokenize="none").score
@@ -79,9 +83,10 @@ def evaluate(cfg: Config, checkpoint: Path, data: dict, src: Vocab, tgt: Vocab, 
         if idx:
             by_length[f"{lo + 1}-{lo + 10}"] = bleu([hyps[i] for i in idx], [refs[i] for i in idx])
     return {"bleu_all": bleu(hyps, refs),
-            "bleu_no_unk": bleu([h for h, k in zip(hyps_nounk, keep) if k], [r for r, k in zip(refs, keep) if k]),
-            "no_unk_sentences": sum(keep), "sentences": len(test), "bleu_by_length": by_length,
-            "examples": examples, "samples": [{"src": " ".join(test[i][0]), "ref": refs[i], "out": hyps[i]} for i in range(5)]}
+            "bleu_no_unk": bleu(hyps_nounk, refs_nounk),
+            "no_unk_sentences": len(hyps_nounk), "sentences": len(test), "bleu_by_length": by_length,
+            "examples": examples,
+            "samples": [{"src": " ".join(en), "ref": ref, "out": hyp} for (en, _), ref, hyp in zip(test[:5], refs, hyps)]}
 
 
 def plot(results: dict, out: Path) -> list[Path]:

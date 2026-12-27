@@ -1,7 +1,7 @@
 """Chung, Gulcehre, Cho & Bengio (2014), "Empirical Evaluation of Gated Recurrent Neural Networks on
 Sequence Modeling": tanh-RNN vs LSTM vs GRU on JSB Chorales.
 
-    uv run python run.py reproduce                         # 3 units x 10 learning rates, ~1-2 h on a CPU
+    uv run python run.py reproduce                         # 3 units x 10 learning rates, about 1 h on a CPU
     uv run python run.py reproduce --candidates 3          # quicker
     uv run python run.py report
 """

@@ -26,7 +26,7 @@ def train(kind: str, data: dict, lr: float, seed: int, max_epochs: int, patience
     rng = random.Random(seed)
     model = MusicRNN(kind)
     opt = torch.optim.RMSprop(model.parameters(), lr=lr, alpha=0.9)
-    weights = [p for name, p in model.named_parameters() if p.dim() > 1]
+    weights = [p for p in model.parameters() if p.dim() > 1]
     best, best_state, bad, curve, start = math.inf, None, 0, [], time.perf_counter()
     for epoch in range(max_epochs):
         order = list(range(len(data["train"])))

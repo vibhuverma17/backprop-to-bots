@@ -8,6 +8,9 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
+from resnet.paper import depth_of  # noqa: E402
+from resnet.report import load_results  # noqa: E402
+
 COLORS = {20: "#d29922", 32: "#2da44e", 44: "#cf222e", 56: "#0969da", 110: "#8250df", 1202: "#57606a"}
 
 
@@ -16,27 +19,21 @@ def _history(runs: Path) -> dict[str, list[dict]]:
             for p in runs.glob("*/history.jsonl")}
 
 
-def _curves(ax, hist: dict, names: list[str], title: str, train: bool = True, test: bool = True) -> bool:
-    drawn, top = False, 20.0
+def _curves(ax, hist: dict, names: list[str], title: str, sets=("train", "test")) -> None:
+    top = 20.0
     for name in names:
         if name not in hist:
             continue
-        depth = int("".join(c for c in name.split("_")[0] if c.isdigit()))
         x = [h["iter"] / 1e4 for h in hist[name]]
-        color = COLORS.get(depth, "#000000")
-        series = [k for k, on in (("train_err", train), ("test_err", test)) if on]
-        for key in series:
-            values = [h[key] for h in hist[name]]
+        color = COLORS[depth_of(name)]
+        for split in sets:
+            values = [h[f"{split}_err"] for h in hist[name]]
             top = max(top, max(values[len(values) // 4:]))
-            ax.plot(x, values, "--" if key == "train_err" else "-", color=color,
-                    linewidth=1 if key == "train_err" else 2,
-                    label=f"{name} {'train' if key == 'train_err' else 'test'}")
-        drawn = True
+            style, width = ("--", 1) if split == "train" else ("-", 2)
+            ax.plot(x, values, style, color=color, linewidth=width, label=f"{name} {split}")
     ax.set(title=title, xlabel="iter. (1e4)", ylabel="error (%)", ylim=(0, min(100, top * 1.05)))
     ax.grid(alpha=0.3)
-    if drawn:
-        ax.legend(fontsize=8)
-    return drawn
+    ax.legend(fontsize=8)
 
 
 def plot_all(runs: Path) -> list[Path]:
@@ -48,8 +45,8 @@ def plot_all(runs: Path) -> list[Path]:
 
     if {"plain20", "plain56"} <= hist.keys():
         fig, (a, b) = plt.subplots(1, 2, figsize=(10, 4))
-        _curves(a, hist, ["plain20", "plain56"], "Fig. 1: training error (plain)", test=False)
-        _curves(b, hist, ["plain20", "plain56"], "Fig. 1: test error (plain)", train=False)
+        _curves(a, hist, ["plain20", "plain56"], "Fig. 1: training error (plain)", sets=["train"])
+        _curves(b, hist, ["plain20", "plain56"], "Fig. 1: test error (plain)", sets=["test"])
         saved.append(_save(fig, figdir / "fig1.png"))
 
     panels = [(n, t) for n, t in (
@@ -62,16 +59,16 @@ def plot_all(runs: Path) -> list[Path]:
             _curves(ax, hist, names, title)
         saved.append(_save(fig, figdir / "fig6.png"))
 
-    results = {p.parent.name: json.loads(p.read_text()) for p in runs.glob("*/results.json")}
+    results = load_results(runs)
     names = [n for n in ("plain20", "plain56", "resnet20", "resnet56", "resnet110") if n in results]
     if names:
         fig, (a, b) = plt.subplots(2, 1, figsize=(8, 7))
         for name in names:
             std = results[name]["responses"]
             style = "-" if name.startswith("resnet") else ":"
-            depth = results[name]["depth"]
-            a.plot(range(1, len(std) + 1), std, style, color=COLORS[depth], label=name)
-            b.plot(range(1, len(std) + 1), sorted(std, reverse=True), style, color=COLORS[depth], label=name)
+            color = COLORS[results[name]["depth"]]
+            a.plot(range(1, len(std) + 1), std, style, color=color, label=name)
+            b.plot(range(1, len(std) + 1), sorted(std, reverse=True), style, color=color, label=name)
         a.set(title="Fig. 7: std of layer responses (original order)", xlabel="layer index", ylabel="std")
         b.set(title="Fig. 7: sorted by magnitude", xlabel="layer index (sorted)", ylabel="std")
         for ax in (a, b):

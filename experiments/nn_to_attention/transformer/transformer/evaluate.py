@@ -8,8 +8,9 @@ import torch
 from sacremoses import MosesDetokenizer
 
 from transformer.config import Config
-from transformer.data import BOS, EOS, PAD
+from transformer.data import BOS, EOS
 from transformer.model import Transformer
+from transformer.train import checkpoints
 
 
 def average_checkpoints(paths: list[Path], device) -> dict:
@@ -74,7 +75,7 @@ def bleu(model: Transformer, pairs: list, moses_text: list, bpe, cfg: Config, de
 
 
 def load_model(cfg: Config, run: Path, vocab: int, pad: int, device, average: int) -> Transformer:
-    ckpts = sorted(run.glob("step-*.pt"), key=lambda p: int(p.stem.split("-")[1]))
+    ckpts = checkpoints(run)
     if not ckpts:
         raise SystemExit(f"No checkpoints in {run}; train it first")
     model = Transformer(cfg, vocab, pad).to(device)

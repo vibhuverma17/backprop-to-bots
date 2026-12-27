@@ -19,11 +19,11 @@ Identity shortcuts remove the problem at no extra parameter cost.
 
 ```bash
 uv sync
-uv run python run.py reproduce --smoke                  # fake data, checks everything in ~1 min
+uv run python run.py reproduce --smoke                  # fake data, checks everything in about 15 s
 uv run python run.py benchmark                          # real time per network on this Mac
 uv run python run.py reproduce --experiments fig1       # Fig. 1: plain-20 vs plain-56
 uv run python run.py reproduce --experiments fig6       # Fig. 6: plain and ResNet 20-56, ResNet-110
-uv run python run.py report                             # every paper result vs ours
+uv run python run.py report                             # every paper result vs ours (--runs DIR for another folder)
 ```
 
 CIFAR-10 (170 MB) downloads into `data/` on first use, no account needed. Runs resume from their
@@ -59,15 +59,9 @@ Measured with `run.py benchmark` on a Mac mini (Apple M6, 32 GB), batch 128, flo
 
 Testing every 1,000 iterations adds a few percent. Every network fits in 32 GB, including ResNet-1202.
 
-Fig. 1 is the cheapest useful run, about 1.5 hours:
-
-```bash
-PYTHONUNBUFFERED=1 nohup caffeinate -i uv run python run.py reproduce --experiments fig1 > fig1.log 2>&1 &
-tail -f fig1.log
-```
-
-The log ends with the report, the curves land in `runs/figures/fig1.png`, and the claim checks
-should say `REPRODUCED` for "plain-56 has higher training error than plain-20".
+Fig. 1 is the cheapest useful run. Its log ends with the report, and the curves land in
+`runs/figures/fig1.png`. The claim checks should say `REPRODUCED` for "plain-56 has higher training
+error than plain-20".
 
 ## Experiment groups
 

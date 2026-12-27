@@ -14,11 +14,10 @@ from pathlib import Path
 import numpy as np
 import torch
 from torch import nn
-from contextlib import nullcontext
-
 from transformers import AutoTokenizer, BertModel, get_linear_schedule_with_warmup
 
 from bert.metrics import entity_f1
+from bert.runtime import amp
 
 
 def tag_set(data: dict) -> list[str]:
@@ -53,11 +52,6 @@ class TokenTagger(nn.Module):
         return self.out(self.drop(self.bert(**enc).last_hidden_state))
 
 
-def _gather(scores: torch.Tensor, firsts: list[list[int]]):
-    rows = [scores[i, pos] for i, pos in enumerate(firsts)]
-    return rows
-
-
 @torch.no_grad()
 def _predict_finetuned(model, tok, sents, tags, device):
     model.eval()
@@ -72,11 +66,6 @@ def _predict_finetuned(model, tok, sents, tags, device):
             out.append(pred + ["O"] * (len(w) - len(pred)))
     model.train()
     return out
-
-
-def amp(device: str):
-    """bfloat16 mixed precision on GPUs (about 30% faster here); weights and optimizer stay float32."""
-    return torch.autocast(device, dtype=torch.bfloat16) if device in ("mps", "cuda") else nullcontext()
 
 
 def finetune(data: dict, *, name: str, lr: float, epochs: int, batch: int, device: str, seed: int, log=print) -> dict:
@@ -99,7 +88,7 @@ def finetune(data: dict, *, name: str, lr: float, epochs: int, batch: int, devic
             enc, firsts = encode_words(tok, [w for w, _ in chunk])
             with amp(device):
                 scores = model(**{k: v.to(device) for k, v in enc.items()}).float()
-            logits = torch.cat(_gather(scores, firsts))
+            logits = torch.cat([scores[i, pos] for i, pos in enumerate(firsts)])
             gold = torch.tensor([index[t] for (_, ts), pos in zip(chunk, firsts) for t in ts[:len(pos)]], device=device)
             loss = nn.functional.cross_entropy(logits, gold)
             loss.backward()
@@ -189,16 +178,16 @@ def feature_based(data: dict, feats: dict, variant: str, *, lr: float, epochs: i
     layers, mode = FEATURES[variant]
     model = FeatureTagger(layers, mode, len(tags)).to(device)
     opt = torch.optim.Adam(model.parameters(), lr=lr)
-    (ftrain, btrain) = feats["train"]
+    train_feats, train_bounds = feats["train"]
 
     @torch.no_grad()
     def score(split):
         model.eval()
-        f, bnd = feats[split]
+        split_feats, bounds = feats[split]
         preds = []
         for i in range(0, len(data[split]), 128):
             idx = list(range(i, min(i + 128, len(data[split]))))
-            x, lens = _batch(f, bnd, idx, layers, device)
+            x, lens = _batch(split_feats, bounds, idx, layers, device)
             best = model(x).argmax(-1).cpu()
             preds += [[tags[int(t)] for t in best[k, :n]] for k, n in enumerate(lens)]
         model.train()
@@ -210,7 +199,7 @@ def feature_based(data: dict, feats: dict, variant: str, *, lr: float, epochs: i
         rng.shuffle(order)
         for i in range(0, len(order), batch):
             idx = order[i:i + batch]
-            x, lens = _batch(ftrain, btrain, idx, layers, device)
+            x, lens = _batch(train_feats, train_bounds, idx, layers, device)
             gold = [torch.tensor([index[t] for t in data["train"][j][1]]) for j in idx]
             y = nn.utils.rnn.pad_sequence(gold, batch_first=True, padding_value=-100).to(device)
             loss = nn.functional.cross_entropy(model(x).flatten(0, 1), y.flatten(), ignore_index=-100)

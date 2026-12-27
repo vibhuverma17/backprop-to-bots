@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import random
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import torch
 
@@ -24,6 +24,8 @@ class Spec:
     trials: int = 10
 
 
+ADDING = dict(n_in=2, n_out=1, blocks=2, block_size=2, bias_all=True, in_gate_bias=(-3, -6))
+
 SPECS = {
     "reber": Spec("Exp. 1: embedded Reber grammar, LSTM 3 blocks x 2 cells, lr 0.5", "reber", None,
                   dict(n_in=7, n_out=7, blocks=3, block_size=2, bias_all=False, out_gate_bias=(-1, -2, -3)),
@@ -33,14 +35,11 @@ SPECS = {
                       dict(n_in=7, n_out=7, blocks=4, block_size=1, bias_all=False, out_gate_bias=(-1, -2, -3, -4)),
                       lr=0.1, init_range=0.2, budget=200_000, trials=30,
                       paper={"weights": 264, "success": "100%", "sequences": "39,740"}),
-    "adding-100": Spec("Exp. 4: adding problem, T = 100", "adding", 100, dict(n_in=2, n_out=1, blocks=2, block_size=2, bias_all=True,
-                       in_gate_bias=(-3, -6)), lr=0.5, init_range=0.1,
+    "adding-100": Spec("Exp. 4: adding problem, T = 100", "adding", 100, ADDING, lr=0.5, init_range=0.1,
                        paper={"weights": 93, "wrong": "1 of 2560", "sequences": "74,000"}),
-    "adding-500": Spec("Exp. 4: adding problem, T = 500", "adding", 500, dict(n_in=2, n_out=1, blocks=2, block_size=2, bias_all=True,
-                       in_gate_bias=(-3, -6)), lr=0.5, init_range=0.1, budget=2_000_000,
+    "adding-500": Spec("Exp. 4: adding problem, T = 500", "adding", 500, ADDING, lr=0.5, init_range=0.1, budget=2_000_000,
                        paper={"weights": 93, "wrong": "0 of 2560", "sequences": "209,000"}),
-    "adding-1000": Spec("Exp. 4: adding problem, T = 1000", "adding", 1000, dict(n_in=2, n_out=1, blocks=2, block_size=2, bias_all=True,
-                        in_gate_bias=(-3, -6)), lr=0.5, init_range=0.1, budget=3_000_000,
+    "adding-1000": Spec("Exp. 4: adding problem, T = 1000", "adding", 1000, ADDING, lr=0.5, init_range=0.1, budget=3_000_000,
                         paper={"weights": 93, "wrong": "1 of 2560", "sequences": "853,000"}),
     "order-6a": Spec("Exp. 6a: temporal order, 2 relevant symbols", "order", "6a", dict(n_in=8, n_out=4, blocks=2, block_size=2,
                      bias_all=True, in_gate_bias=(-2, -4)), lr=0.5, init_range=0.1, trials=20,
@@ -75,7 +74,7 @@ def _reber_correct(model, data) -> bool:
         for string, allowed in data:
             y = model(tasks.one_hot(string[:-1]))[:, 0]
             for t, legal in enumerate(allowed):
-                top = set(tasks.SYMBOLS[i] for i in y[t].topk(len(legal)).indices.tolist())
+                top = {tasks.SYMBOLS[i] for i in y[t].topk(len(legal)).indices.tolist()}
                 if top != legal:
                     return False
     return True
@@ -134,10 +133,7 @@ def sequence_end_trial(spec: Spec, seed: int, log) -> dict:
 def run(name: str, trials: int | None = None, batch: int | None = None, budget: int | None = None,
         log=print) -> dict:
     spec = SPECS[name]
-    if batch:
-        spec.batch = batch
-    if budget:
-        spec.budget = budget
+    spec = replace(spec, batch=batch or spec.batch, budget=budget or spec.budget)
     trial_fn = reber_trial if spec.task == "reber" else sequence_end_trial
     results = []
     for k in range(trials or spec.trials):
@@ -148,8 +144,7 @@ def run(name: str, trials: int | None = None, batch: int | None = None, budget: 
         results.append(r)
     ok = [r for r in results if r["success"]]
     return {"name": spec.name, "weights": n_weights(build(spec)), "batch": spec.batch, "lr": spec.lr,
-            "budget": spec.budget,
-            "trials": len(results), "successes": len(ok),
+            "budget": spec.budget, "trials": len(results), "successes": len(ok),
             "mean_sequences_to_success": sum(r["sequences"] for r in ok) / len(ok) if ok else None,
             "mean_wrong_of_2560": (sum(r["wrong_of_2560"] for r in ok) / len(ok)) if ok and "wrong_of_2560" in ok[0] else None,
             "paper": spec.paper, "runs": results}

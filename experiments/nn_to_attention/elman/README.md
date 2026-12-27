@@ -24,7 +24,7 @@ The GIF comes from `docs/gifs/make_gifs.py`.
 
 ```bash
 uv sync
-uv run python run.py reproduce        # all four simulations, a few minutes on a CPU
+uv run python run.py reproduce        # all four simulations, about 30 seconds on a CPU
 uv run python run.py report
 ```
 

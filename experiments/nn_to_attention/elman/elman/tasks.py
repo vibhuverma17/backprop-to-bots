@@ -8,7 +8,7 @@ def xor_stream(n_bits: int, rng: np.random.Generator) -> np.ndarray:
     return np.column_stack([pairs, pairs[:, 0] ^ pairs[:, 1]]).ravel().astype(float)
 
 
-LETTER_FEATURES = ["Consonant", "Vowel", "Interrupted", "High", "Back", "Voiced"]
+# Table 1: Consonant, Vowel, Interrupted, High, Back, Voiced
 LETTER_CODES = {
     "b": [1, 0, 1, 0, 0, 1], "d": [1, 0, 1, 1, 0, 1], "g": [1, 0, 1, 0, 1, 1],
     "a": [0, 1, 0, 0, 1, 1], "i": [0, 1, 0, 1, 0, 1], "u": [0, 1, 0, 1, 1, 1],
@@ -100,11 +100,7 @@ def one_hot_words(words: list[str]) -> np.ndarray:
 
 def successor_likelihoods(sents: list[list[str]]) -> np.ndarray:
     stream = [w for s in sents for w in s]
-    keys, pos = [], 0
-    for s in sents:
-        for k in range(len(s)):
-            keys.append(tuple(s[:k + 1]))
-            pos += 1
+    keys = [tuple(s[:k + 1]) for s in sents for k in range(len(s))]
     counts: dict[tuple, np.ndarray] = {}
     for i, key in enumerate(keys[:-1]):
         counts.setdefault(key, np.zeros(31))[VOCAB.index(stream[i + 1])] += 1

@@ -35,17 +35,19 @@ are too small to show at this scale.
 
 ```bash
 uv sync
-uv run python run.py reproduce --config configs/smoke.yaml        # whole pipeline on fake data, ~1 min
+uv run python run.py reproduce --config configs/smoke.yaml        # whole pipeline on fake data, about 2 min
 bash scripts/get_imagenette.sh                                    # 10-class ImageNet subset, 330 MB
 uv run python run.py reproduce --config configs/imagenette.yaml   # every experiment, small scale
+uv run python run.py report --runs runs/imagenette                # the small-scale results vs the paper
 uv run hf auth login                                              # once, after accepting the terms (see Data)
 uv run python run.py reproduce --download                         # the paper itself: data -> train -> report
-uv run python run.py report                                       # every paper result vs ours
+uv run python run.py report                                       # the full-scale results vs the paper
 ```
 
 `reproduce` prepares the data, computes the training-set statistics, trains every experiment,
 evaluates the 5-CNN ensemble and prints the report. It skips finished runs and resumes unfinished
-ones, so you can stop and restart it.
+ones, so you can stop and restart it. Each config writes to its own folder under `runs/`, so pass that
+folder to `report` with `--runs`.
 
 ## Data: ILSVRC-2012
 

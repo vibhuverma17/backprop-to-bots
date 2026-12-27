@@ -17,7 +17,6 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from scipy.stats import spearmanr
 
 from sbert.data import STS, load_nli, load_sts
 from sbert.model import SentenceEncoder
@@ -78,7 +77,8 @@ def report(res: dict) -> str:
           f"{'Model':24s} {'Paper':>14s} {'Ours':>8s}"]
     for name, key in (("SBERT-STSb-base", "sbert_stsb"), ("SBERT-NLI-STSb-base", "sbert_nli_stsb")):
         m, s = PAPER_T2[name]
-        L.append(f"{name:24s} {m:8.2f} ± {s:.2f} {(f'{res[key]:8.2f}' if key in res else 'not run'):>8s}")
+        ours = f"{res[key]:.2f}" if key in res else "not run"
+        L.append(f"{name:24s} {m:8.2f} ± {s:.2f} {ours:>8s}")
     claims = []
     if {"avg_bert", "cls_bert", "sbert_nli"} <= res.keys():
         claims += [("Avg. BERT embeddings are poor; the CLS vector is even worse",
@@ -137,8 +137,11 @@ def main() -> None:
         save()
     elif args.cmd == "stsb":
         train, dev_set, test = (load_sts("STSb", s) for s in ("train", "validation", "test"))
-        for key, start in (("sbert_stsb", "bert-base-uncased"), ("sbert_nli_stsb", str(out / "sbert-nli"))):
-            if key in res or not Path(start).exists() and start != "bert-base-uncased":
+        starts = {"sbert_stsb": "bert-base-uncased"}
+        if (out / "sbert-nli").exists():
+            starts["sbert_nli_stsb"] = str(out / "sbert-nli")
+        for key, start in starts.items():
+            if key in res:
                 continue
             print(f"== {key} from {start}")
             enc = SentenceEncoder(start).to(dev)

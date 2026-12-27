@@ -14,6 +14,11 @@ def _net(depth: int, residual: bool, seed: int = 0) -> list[str]:
     return overrides
 
 
+def depth_of(name: str) -> int:
+    """Depth from a run name: resnet110_s1 -> 110."""
+    return int(name.split("_")[0].removeprefix("plain").removeprefix("resnet"))
+
+
 EXPERIMENTS: dict[str, list[str]] = {
     **{f"plain{d}": _net(d, False) for d in (*PLAIN_DEPTHS, 110)},
     **{f"resnet{d}": _net(d, True) for d in (*RESNET_DEPTHS, 1202)},

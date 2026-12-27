@@ -22,6 +22,11 @@ def select_device(name: str) -> torch.device:
     return torch.device("mps" if torch.backends.mps.is_available() else "cpu")
 
 
+def checkpoints(run: Path) -> list[Path]:
+    """The run's saved checkpoints, oldest first."""
+    return sorted(run.glob("step-*.pt"), key=lambda p: int(p.stem.split("-")[1]))
+
+
 def lrate(step: int, cfg: Config) -> float:
     step = max(step, 1)
     return cfg.d_model ** -0.5 * min(step ** -0.5, step * cfg.warmup ** -1.5)
@@ -51,7 +56,7 @@ def train(cfg: Config, name: str, log=print) -> Path:
     model = Transformer(cfg, bpe.get_vocab_size(), pad).to(device)
     opt = torch.optim.Adam(model.parameters(), lr=lrate(1, cfg), betas=(0.9, 0.98), eps=1e-9)
     step = 0
-    ckpts = sorted(out.glob("step-*.pt"), key=lambda p: int(p.stem.split("-")[1]))
+    ckpts = checkpoints(out)
     if ckpts:
         state = torch.load(ckpts[-1], map_location=device)
         model.load_state_dict(state["model"])
@@ -94,6 +99,6 @@ def train(cfg: Config, name: str, log=print) -> Path:
             with open(out / "history.jsonl", "a") as f:
                 f.write(json.dumps({"step": step, "dev_ppl": ppl}) + "\n")
             torch.save({"model": model.state_dict(), "optimizer": opt.state_dict(), "step": step}, out / f"step-{step}.pt")
-            for old in sorted(out.glob("step-*.pt"), key=lambda p: int(p.stem.split("-")[1]))[:-cfg.average_last]:
+            for old in checkpoints(out)[:-cfg.average_last]:
                 old.unlink()
     return out

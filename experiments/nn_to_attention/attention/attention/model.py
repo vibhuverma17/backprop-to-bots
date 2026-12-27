@@ -50,10 +50,9 @@ class Seq2Seq(nn.Module):
         if self.attend:
             self.W_a, self.U_a = nn.Linear(n, cfg.align, bias=False), nn.Linear(2 * n, cfg.align)
             self.v_a = nn.Linear(cfg.align, 1, bias=False)
-            self.W_s = nn.Linear(n, n)
         else:
             self.V = nn.Linear(n, n)
-            self.W_s = nn.Linear(n, n)
+        self.W_s = nn.Linear(n, n)
         self.dec = GatedUnit(m, n, ctx)
         self.U_o, self.V_o, self.C_o = nn.Linear(n, 2 * l), nn.Linear(m, 2 * l, bias=False), nn.Linear(ctx, 2 * l, bias=False)
         self.W_o = nn.Linear(l, n_tgt)

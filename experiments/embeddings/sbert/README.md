@@ -5,8 +5,18 @@ arXiv:1908.10084, 2019 (`paper/reimers_2019.pdf`). One BERT encodes each sentenc
 mean of its token vectors is the sentence embedding. Fine-tuning it as a siamese network on NLI pairs
 makes those embeddings good for comparing sentences with cosine similarity.
 
-**Status: run.** On the GPU of an M-series Mac mini, bfloat16: NLI training took 4.5 h, each STSb
-run about 7 min. Numbers are in `results/results.json`; the full report is `results/report.txt`.
+**Results so far: [Tables 1 and 2, one seed](results/report.txt).** Training on NLI pairs lifts the
+average STS score of BERT's averaged vectors from 52.6 to 73.4 (paper: 74.9). Training on STSb gives
+84.3 (paper: 84.7).
+
+**Setup:** M-series Mac mini, GPU, bfloat16, one seed. NLI training took 4.5 h and each STSb run about
+7 min. The numbers are in `results/results.json`.
+
+**In short:** BERT's own vectors compare sentences poorly. One epoch of siamese training on NLI fixes
+that.
+
+Where Sentence-BERT sits in the story that leads to LLMs:
+[From Neural Networks to LLMs, Agents and Physical AI](https://vibhuverma17.github.io/nn2llms/#p-sent).
 
 ## Quick start
 
@@ -14,7 +24,7 @@ run about 7 min. Numbers are in `results/results.json`; the full report is `resu
 uv sync
 uv run python run.py baselines   # untrained BERT (mean and [CLS]) and averaged word2vec vectors
 uv run python run.py nli         # SBERT-NLI-base: one epoch over SNLI + MultiNLI (4.5 h on an M-series GPU)
-uv run python run.py stsb        # Table 2: STSb training, from BERT and from SBERT-NLI
+uv run python run.py stsb        # Table 2: STSb training, from BERT and from SBERT-NLI (run nli first)
 uv run python run.py report
 ```
 
@@ -71,8 +81,5 @@ STSb dev score climbed quickly and then levelled off: 77.5 after 25k steps, 79.7
 | Training on STSb alone gives about 84.7 | Reproduced: 84.3 |
 | NLI first, then STSb, beats STSb alone | Not reproduced: 84.25 vs 84.31 |
 
-**What to take from it.** Out of the box, BERT's sentence vectors are worse than averaging even our
-small word2vec vectors on STS12, and the [CLS] vector is close to useless for cosine similarity.
-One epoch of siamese training on NLI fixes that: the same network, with a mean over its outputs, gains
-about 21 points. The last claim is within noise here: the paper's gain is 0.7 points over 10 seeds,
-and we ran one.
+**Reading the numbers.** On STS12, averaged BERT vectors score below even our small word2vec vectors.
+The last claim is within noise here. The paper's gain is 0.7 points over 10 seeds, and we ran one.

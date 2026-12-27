@@ -6,8 +6,18 @@ arXiv:1301.3781, 2013 (`paper/mikolov_2013a.pdf`), and Mikolov, Sutskever, Chen,
 (`paper/mikolov_2013b.pdf`). Skip-gram and CBOW, trained with negative sampling and subsampling of
 frequent words, scored on the papers' word-analogy test ("king − man + woman ≈ queen").
 
-**Status: run.** Five runs on text8, 3 epochs each, about 4 h in total on the CPU of an M-series Mac mini
-(sharing the machine with a GPU job). Numbers are in `results/results.json`; the full report is `results/report.txt`.
+**Results so far: [five runs on text8](results/report.txt).** The best run gets 24.0% on word analogies,
+against the paper's 61% on about 50× more text. Subsampling makes training 1.7× faster and 15 negative
+samples beat 5, as in the paper. Skip-gram's lead on semantic questions does not show here.
+
+**Setup:** M-series Mac mini, CPU, sharing the machine with a GPU job. Five runs on text8, 3 epochs
+each, about 4 h in total. The numbers are in `results/results.json`.
+
+**In short:** the cheap training tricks work even on a small corpus. Semantic analogies need far more
+text.
+
+Where word2vec sits in the story that leads to LLMs:
+[From Neural Networks to LLMs, Agents and Physical AI](https://vibhuverma17.github.io/nn2llms/#p-w2v).
 
 ## Quick start
 
@@ -65,11 +75,9 @@ which fits that curve. On the same restricted set, the best run (skip-gram, 15 n
 | Skip-gram is much better than CBOW on semantic questions | Not reproduced: 12.5 for both |
 | Subsampling improves accuracy on rare (semantic) words | Not reproduced: a wash here, −0.2 / +0.4 |
 
-**What to take from it.** The absolute numbers are far below the paper's because text8 is about 50×
-smaller, and most semantic questions are about countries, capitals and currencies, which text8 mentions
-rarely. The cheap tricks still work: subsampling cuts training time with no loss, and more negative
-samples help. The two claims that fail are both about semantic questions, where our corpus is too small
-to separate the methods.
+**Why the numbers are lower.** text8 is about 50× smaller than the paper's corpus. Most semantic
+questions are about countries, capitals and currencies, which text8 mentions rarely. The two claims
+that fail are both about semantic questions, where our corpus is too small to separate the methods.
 
 ## Change from the paper: subsampling threshold
 

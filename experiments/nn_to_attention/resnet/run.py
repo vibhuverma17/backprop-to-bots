@@ -1,6 +1,6 @@
 """ResNet CIFAR-10 replication (He et al., 2015): one entry point for every step.
 
-    uv run python run.py reproduce --smoke                    # pipeline check on fake data, ~1 min
+    uv run python run.py reproduce --smoke                    # pipeline check on fake data, about 15 s
     uv run python run.py reproduce --experiments fig1         # plain-20 vs plain-56 (Fig. 1)
     uv run python run.py reproduce --experiments fig6         # 9 nets: plain/ResNet 20-56 + ResNet-110
     uv run python run.py reproduce --experiments all          # + ResNet-110 x5, ResNet-1202, plain-110
@@ -16,7 +16,7 @@ import argparse
 import time
 from pathlib import Path
 
-from resnet.paper import EXPERIMENTS, GROUPS
+from resnet.paper import EXPERIMENTS, GROUPS, depth_of
 
 SMOKE = ["data.fake=true", "train.iterations=60", "train.eval_every=20", "train.output_dir=runs/smoke"]
 
@@ -37,7 +37,11 @@ def benchmark(depths: list[int], amp: bool, steps: int = 30) -> None:
     from resnet.train import autocast, select_device
 
     device = select_device("auto")
-    sync = torch.mps.synchronize if device.type == "mps" else (torch.cuda.synchronize if device.type == "cuda" else lambda: None)
+
+    def sync() -> None:
+        if device.type != "cpu":
+            getattr(torch, device.type).synchronize()
+
     x = torch.randn(128, 3, 32, 32, device=device)
     y = torch.randint(0, 10, (128,), device=device)
     hours = {}
@@ -58,7 +62,7 @@ def benchmark(depths: list[int], amp: bool, steps: int = 30) -> None:
         hours[depth] = per_iter * 64_000 / 3600
         print(f"depth {depth:4d}: {1 / per_iter:6.1f} it/s -> one 64k-iteration run ~{hours[depth]:.1f} h")
     for group, names in GROUPS.items():
-        needed = [int("".join(c for c in n.split("_")[0] if c.isdigit())) for n in names]
+        needed = [depth_of(n) for n in names]
         if all(d in hours for d in needed):
             print(f"group {group}: ~{sum(hours[d] for d in needed):.1f} h")
 
