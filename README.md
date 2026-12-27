@@ -4,8 +4,6 @@ How AI got from neural networks to LLMs, agents and robots, told on one illustra
 
 **[Read the page](https://vibhuverma17.github.io/backprop-to-bots/)**
 
-![The Transformer's encoder and decoder sub-layers lighting up in order](docs/gifs/nn_to_attention/transformer.gif)
-
 The repo also has small replications of 11 papers from the story, from Elman's 1990 RNN to
 Sentence-BERT. All of them ran on a Mac mini.
 
