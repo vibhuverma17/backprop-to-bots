@@ -1,0 +1,72 @@
+{
+  "Adding, 500 steps": {
+    "trials": 10,
+    "solved": 10,
+    "sequences": 912151
+  },
+  "Adding, 1000 steps": {
+    "trials": 10,
+    "solved": 4,
+    "sequences": 2569146
+  },
+  "Temporal order, 3 symbols": {
+    "trials": 10,
+    "solved": 5,
+    "sequences": 617651
+  },
+  "3a, 3 of 1,000 steps matter": {
+    "trials": 10,
+    "solved": 9,
+    "sequences": 455666.6666666667
+  },
+  "3b, 1 of 1,000 steps matter": {
+    "trials": 10,
+    "solved": 5,
+    "sequences": 2704200.0
+  },
+  "2c, gap 50, 50 symbols": {
+    "trials": 20,
+    "solved": 20,
+    "sequences": 155390
+  },
+  "2c, gap 100, 100 symbols": {
+    "trials": 20,
+    "solved": 2,
+    "sequences": 411072
+  },
+  "2c, gap 200, 200 symbols": {
+    "trials": 20,
+    "solved": 1,
+    "sequences": 580647
+  },
+  "2c, gap 500, 500 symbols": {
+    "trials": 20,
+    "solved": 0,
+    "sequences": null
+  },
+  "2c, gap 1,000, 1,000 symbols": {
+    "trials": 20,
+    "solved": 0,
+    "sequences": null
+  },
+  "2c, gap 1,000, 500 symbols": {
+    "trials": 20,
+    "solved": 0,
+    "sequences": null
+  },
+  "2c, gap 1,000, 200 symbols": {
+    "trials": 20,
+    "solved": 0,
+    "sequences": null
+  },
+  "2c, gap 1,000, 100 symbols": {
+    "trials": 20,
+    "solved": 0,
+    "sequences": null
+  },
+  "2c, gap 1,000, 50 symbols": {
+    "trials": 20,
+    "solved": 0,
+    "sequences": null
+  }
+}
