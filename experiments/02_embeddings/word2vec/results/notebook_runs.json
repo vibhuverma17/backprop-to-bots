@@ -1,0 +1,27 @@
+{
+  "skip-gram, 5 noise words, subsampling": {
+    "semantic": 11.5,
+    "syntactic": 27.0,
+    "total": 19.9
+  },
+  "CBOW, 5 noise words, subsampling": {
+    "semantic": 11.2,
+    "syntactic": 27.8,
+    "total": 20.3
+  },
+  "skip-gram, 5 noise words": {
+    "semantic": 12.1,
+    "syntactic": 28.3,
+    "total": 20.9
+  },
+  "skip-gram, 15 noise words, subsampling": {
+    "semantic": 13.2,
+    "syntactic": 28.2,
+    "total": 21.4
+  },
+  "skip-gram, 15 noise words": {
+    "semantic": 12.7,
+    "syntactic": 29.5,
+    "total": 21.8
+  }
+}
