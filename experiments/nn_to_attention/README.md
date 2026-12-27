@@ -1,6 +1,6 @@
 # Part I: AlexNet → Transformer
 
-Replications of the eight main papers in [Part I of the page](https://vibhuverma17.github.io/nn2llms/#part-one). Each entry gives the
+Replications of the eight main papers in [Part I of the page](https://vibhuverma17.github.io/backprop-to-bots/#part-one). Each entry gives the
 paper's idea, then what happened when we ran it on a Mac mini. For Part II, see
 [embeddings](../embeddings/).
 
@@ -12,7 +12,7 @@ paper's idea, then what happened when we ran it on a Mac mini. For Part II, see
 
 **Our result:** On Imagenette (10 ImageNet classes), 18.2% top-1 error against 49.6% for LeNet-5 trained the same way. Dropout and overlapping pooling clearly help; local response normalization and PCA colour noise are too small to show at this scale.
 
-[Code and full results](alexnet/) · [Explained on the page](https://vibhuverma17.github.io/nn2llms/#p-alexnet)
+[Code and full results](alexnet/) · [Explained on the page](https://vibhuverma17.github.io/backprop-to-bots/#p-alexnet)
 
 ## [ResNet on CIFAR-10](resnet/) (He, Zhang, Ren & Sun, 2015)
 
@@ -22,7 +22,7 @@ paper's idea, then what happened when we ran it on a Mac mini. For Part II, see
 
 **Our result:** In a short run (10k of 64k iterations), training error is 42.9% for plain-56 against 14.1% for plain-20. With shortcuts it is 11.2% and 11.5%.
 
-[Code and full results](resnet/) · [Explained on the page](https://vibhuverma17.github.io/nn2llms/#p-deep)
+[Code and full results](resnet/) · [Explained on the page](https://vibhuverma17.github.io/backprop-to-bots/#p-deep)
 
 ## [Elman RNN](elman/) (Elman, 1990)
 
@@ -32,7 +32,7 @@ paper's idea, then what happened when we ran it on a Mac mini. For Part II, see
 
 **Our result:** XOR over time, letter prediction and word boundaries reproduce. Nouns and verbs separate in the hidden states, but less tidily than in the paper.
 
-[Code and full results](elman/) · [Explained on the page](https://vibhuverma17.github.io/nn2llms/#p-rnn)
+[Code and full results](elman/) · [Explained on the page](https://vibhuverma17.github.io/backprop-to-bots/#p-rnn)
 
 ## [LSTM](lstm/) (Hochreiter & Schmidhuber, 1997)
 
@@ -42,7 +42,7 @@ paper's idea, then what happened when we ran it on a Mac mini. For Part II, see
 
 **Our result:** Tested over tens of steps, not 1,000. Temporal order (symbols about 40 steps apart): 0 of 2,560 wrong, where the plain RNN gets every sequence wrong. Adding problem (100 steps): 3–8 wrong against 2,157. Embedded Reber did not reproduce (0 of 3 trials), because without a forget gate the cell state drifts.
 
-[Code and full results](lstm/) · [Explained on the page](https://vibhuverma17.github.io/nn2llms/#p-lstm)
+[Code and full results](lstm/) · [Explained on the page](https://vibhuverma17.github.io/backprop-to-bots/#p-lstm)
 
 ## [GRU](gru/) (Chung, Gulcehre, Cho & Bengio, 2014)
 
@@ -52,7 +52,7 @@ paper's idea, then what happened when we ran it on a Mac mini. For Part II, see
 
 **Our result:** On JSB Chorales the GRU is best (test NLL 8.49), but the LSTM (8.53) and tanh RNN (8.54) are within noise of it, so the paper's gap over tanh does not show here.
 
-[Code and full results](gru/) · [Explained on the page](https://vibhuverma17.github.io/nn2llms/#p-lstm)
+[Code and full results](gru/) · [Explained on the page](https://vibhuverma17.github.io/backprop-to-bots/#p-lstm)
 
 ## [Attention](attention/) (Bahdanau, Cho & Bengio, 2014)
 
@@ -62,7 +62,7 @@ paper's idea, then what happened when we ran it on a Mac mini. For Part II, see
 
 **Our result:** English→French at laptop scale: 17.3 BLEU with attention, 4.8 without (paper: 26.75 and 17.82). Only the model without attention collapses on long sentences.
 
-[Code and full results](attention/) · [Explained on the page](https://vibhuverma17.github.io/nn2llms/#p-attention)
+[Code and full results](attention/) · [Explained on the page](https://vibhuverma17.github.io/backprop-to-bots/#p-attention)
 
 ## [BiLSTM-CRF](bilstm/) (Huang, Xu & Yu, 2015)
 
@@ -72,7 +72,7 @@ paper's idea, then what happened when we ran it on a Mac mini. For Part II, see
 
 **Our result:** The paper's ranking reproduces on both tasks: BiLSTM-CRF is best, with 93.83 chunking F1 and 86.05 NER F1 (paper: 94.40 and 84.74).
 
-[Code and full results](bilstm/) · [Explained on the page](https://vibhuverma17.github.io/nn2llms/#p-bi)
+[Code and full results](bilstm/) · [Explained on the page](https://vibhuverma17.github.io/backprop-to-bots/#p-bi)
 
 ## [Transformer](transformer/) (Vaswani et al., 2017)
 
@@ -82,4 +82,4 @@ paper's idea, then what happened when we ran it on a Mac mini. For Part II, see
 
 **Our result:** English→German at laptop scale: 18.5 BLEU with 9.6M parameters and a tenth of the paper's training tokens (paper: 27.3 with 65M parameters). It was still improving when it stopped.
 
-[Code and full results](transformer/) · [Explained on the page](https://vibhuverma17.github.io/nn2llms/#p-bridge)
+[Code and full results](transformer/) · [Explained on the page](https://vibhuverma17.github.io/backprop-to-bots/#p-bridge)

@@ -21,7 +21,7 @@ nothing. The 1997 cell without a forget gate is fragile, though: its state can d
 learning.
 
 Where the LSTM sits in the story that leads to LLMs:
-[From Neural Networks to LLMs, Agents and Physical AI](https://vibhuverma17.github.io/nn2llms/#p-lstm).
+[From Neural Networks to LLMs, Agents and Physical AI](https://vibhuverma17.github.io/backprop-to-bots/#p-lstm).
 The GIF comes from `docs/gifs/make_gifs.py`.
 
 ## Quick start

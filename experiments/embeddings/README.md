@@ -1,6 +1,6 @@
 # Part II: embeddings
 
-Replications of three papers in [Part II of the page](https://vibhuverma17.github.io/nn2llms/#part-three), all run on a Mac mini. For the
+Replications of three papers in [Part II of the page](https://vibhuverma17.github.io/backprop-to-bots/#part-three), all run on a Mac mini. For the
 papers before them, see [Part I](../nn_to_attention/).
 
 ## [word2vec](word2vec/) (Mikolov et al., 2013)
@@ -12,7 +12,7 @@ together, and some relations become directions.
 text. The training tricks reproduce. Subsampling makes training 1.7× faster, and 15 negative samples
 beat 5. Skip-gram's lead on semantic questions does not.
 
-[Code and full results](word2vec/) · [Explained on the page](https://vibhuverma17.github.io/nn2llms/#p-w2v)
+[Code and full results](word2vec/) · [Explained on the page](https://vibhuverma17.github.io/backprop-to-bots/#p-w2v)
 
 ## [BERT](bert/) (Devlin et al., 2018)
 
@@ -23,7 +23,7 @@ then fine-tune it for each task.
 92.8 against 92.7). The same network without pre-training loses 11–12 points. For NER, frozen features
 come within a point of fine-tuning (94.4 against 95.2 F1).
 
-[Code and full results](bert/) · [Explained on the page](https://vibhuverma17.github.io/nn2llms/#p-bert)
+[Code and full results](bert/) · [Explained on the page](https://vibhuverma17.github.io/backprop-to-bots/#p-bert)
 
 ## [Sentence-BERT](sbert/) (Reimers & Gurevych, 2019)
 
@@ -33,7 +33,7 @@ similarity.
 **Our result:** training on NLI pairs lifts the average STS score of BERT's averaged vectors from 52.6
 to 73.4 (paper: 74.9). Training on STSb gives 84.3 (paper: 84.7).
 
-[Code and full results](sbert/) · [Explained on the page](https://vibhuverma17.github.io/nn2llms/#p-sent)
+[Code and full results](sbert/) · [Explained on the page](https://vibhuverma17.github.io/backprop-to-bots/#p-sent)
 
 ## Papers without an experiment
 

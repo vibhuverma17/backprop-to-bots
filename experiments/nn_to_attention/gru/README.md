@@ -23,7 +23,7 @@ their best learning rate. The GRU matches the LSTM with fewer gates, and gated u
 well-chosen learning rate far more than the plain RNN does.
 
 Where the GRU sits in the story that leads to LLMs:
-[From Neural Networks to LLMs, Agents and Physical AI](https://vibhuverma17.github.io/nn2llms/#p-lstm).
+[From Neural Networks to LLMs, Agents and Physical AI](https://vibhuverma17.github.io/backprop-to-bots/#p-lstm).
 The GIF comes from `docs/gifs/make_gifs.py`.
 
 ## Quick start

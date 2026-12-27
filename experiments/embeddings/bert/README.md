@@ -16,7 +16,7 @@ took about 1.5 h. The numbers are in `results/results.json`.
 well as training all of BERT.
 
 Where BERT sits in the story that leads to LLMs:
-[From Neural Networks to LLMs, Agents and Physical AI](https://vibhuverma17.github.io/nn2llms/#p-bert).
+[From Neural Networks to LLMs, Agents and Physical AI](https://vibhuverma17.github.io/backprop-to-bots/#p-bert).
 
 ## Quick start
 

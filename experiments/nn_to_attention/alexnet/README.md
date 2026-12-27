@@ -6,7 +6,7 @@ Networks*, NeurIPS 2012. The paper is in `paper/alexnet_krizhevsky_2012.pdf`.
 ![AlexNet architecture, animated layer by layer](../../../docs/gifs/nn_to_attention/alexnet.gif)
 
 Where AlexNet sits in the story that leads to LLMs:
-[From Neural Networks to LLMs, Agents and Physical AI](https://vibhuverma17.github.io/nn2llms/).
+[From Neural Networks to LLMs, Agents and Physical AI](https://vibhuverma17.github.io/backprop-to-bots/).
 The GIF comes from `docs/gifs/make_gifs.py`.
 
 **Results so far: [every experiment on smaller data](results/imagenette/).** We ran the paper's

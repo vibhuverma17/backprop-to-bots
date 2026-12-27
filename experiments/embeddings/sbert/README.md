@@ -16,7 +16,7 @@ average STS score of BERT's averaged vectors from 52.6 to 73.4 (paper: 74.9). Tr
 that.
 
 Where Sentence-BERT sits in the story that leads to LLMs:
-[From Neural Networks to LLMs, Agents and Physical AI](https://vibhuverma17.github.io/nn2llms/#p-sent).
+[From Neural Networks to LLMs, Agents and Physical AI](https://vibhuverma17.github.io/backprop-to-bots/#p-sent).
 
 ## Quick start
 

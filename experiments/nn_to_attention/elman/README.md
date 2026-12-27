@@ -17,7 +17,7 @@ lengths, seed 0, learning rate 0.1 (not given in the paper), about 30 seconds fo
 begin, and which words behave like nouns or verbs.
 
 Where the simple RNN sits in the story that leads to LLMs:
-[From Neural Networks to LLMs, Agents and Physical AI](https://vibhuverma17.github.io/nn2llms/#p-rnn).
+[From Neural Networks to LLMs, Agents and Physical AI](https://vibhuverma17.github.io/backprop-to-bots/#p-rnn).
 The GIF comes from `docs/gifs/make_gifs.py`.
 
 ## Quick start

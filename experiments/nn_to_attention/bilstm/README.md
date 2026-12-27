@@ -21,7 +21,7 @@ reproduces on both tasks: BI-LSTM-CRF is best (93.83 chunking F1, 86.05 NER F1; 
 scores the whole tag sequence adds a little more.
 
 Where bidirectional networks sit in the story that leads to LLMs:
-[From Neural Networks to LLMs, Agents and Physical AI](https://vibhuverma17.github.io/nn2llms/#p-bi).
+[From Neural Networks to LLMs, Agents and Physical AI](https://vibhuverma17.github.io/backprop-to-bots/#p-bi).
 The GIF comes from `docs/gifs/make_gifs.py`.
 
 ## Quick start

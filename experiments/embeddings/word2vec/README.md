@@ -17,7 +17,7 @@ each, about 4 h in total. The numbers are in `results/results.json`.
 text.
 
 Where word2vec sits in the story that leads to LLMs:
-[From Neural Networks to LLMs, Agents and Physical AI](https://vibhuverma17.github.io/nn2llms/#p-w2v).
+[From Neural Networks to LLMs, Agents and Physical AI](https://vibhuverma17.github.io/backprop-to-bots/#p-w2v).
 
 ## Quick start
 

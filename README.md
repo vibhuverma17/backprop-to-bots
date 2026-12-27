@@ -1,9 +1,9 @@
-# nn2llms
+# backprop-to-bots
 
 One illustrated page tells the story from neural networks to LLMs, agents and physical AI. Small
 replications of 11 of the papers behind it come with it, all run on a Mac mini.
 
-**Read the page: [From Neural Networks to LLMs, Agents and Physical AI](https://vibhuverma17.github.io/nn2llms/)**
+**Read the page: [From Neural Networks to LLMs, Agents and Physical AI](https://vibhuverma17.github.io/backprop-to-bots/)**
 
 ![The Transformer's encoder and decoder sub-layers lighting up in order](docs/gifs/nn_to_attention/transformer.gif)
 
@@ -11,13 +11,13 @@ replications of 11 of the papers behind it come with it, all run on a Mac mini.
 
 | Part | What it covers | Code |
 |---|---|---|
-| [I. AlexNet → Transformer](https://vibhuverma17.github.io/nn2llms/#part-one) | CNNs, residuals, RNNs, LSTMs, seq2seq and attention, up to "Attention Is All You Need" | [8 replications](experiments/nn_to_attention/) |
-| [II. Embeddings](https://vibhuverma17.github.io/nn2llms/#part-three) | word2vec, BERT, sentence embeddings, LLM token embeddings | [3 replications](experiments/embeddings/) |
-| [III. Transformer → LLMs → agents](https://vibhuverma17.github.io/nn2llms/#part-two) | Pre-training, scaling laws, the modern block, post-training, reasoning, evaluation, serving, RAG, agent harnesses, evals | [none yet](experiments/attention_to_llms/) |
-| [IV. Reinforcement learning](https://vibhuverma17.github.io/nn2llms/#part-rl) | Bandits, value learning, policy gradients, PPO, GRPO and verifiable rewards | page only |
-| [V. Vision, video, physical AI](https://vibhuverma17.github.io/nn2llms/#part-beyond) | Vision Transformers, diffusion, video models, robotics, world models | page only |
-| [VI. Physics engines and games](https://vibhuverma17.github.io/nn2llms/#part-sim) | Simulators, sim-to-real, games as AI testbeds | page only |
-| [VII. Glossary](https://vibhuverma17.github.io/nn2llms/#part-four) | Every key term in a sentence or two | page only |
+| [I. AlexNet → Transformer](https://vibhuverma17.github.io/backprop-to-bots/#part-one) | CNNs, residuals, RNNs, LSTMs, seq2seq and attention, up to "Attention Is All You Need" | [8 replications](experiments/nn_to_attention/) |
+| [II. Embeddings](https://vibhuverma17.github.io/backprop-to-bots/#part-three) | word2vec, BERT, sentence embeddings, LLM token embeddings | [3 replications](experiments/embeddings/) |
+| [III. Transformer → LLMs → agents](https://vibhuverma17.github.io/backprop-to-bots/#part-two) | Pre-training, scaling laws, the modern block, post-training, reasoning, evaluation, serving, RAG, agent harnesses, evals | [none yet](experiments/attention_to_llms/) |
+| [IV. Reinforcement learning](https://vibhuverma17.github.io/backprop-to-bots/#part-rl) | Bandits, value learning, policy gradients, PPO, GRPO and verifiable rewards | page only |
+| [V. Vision, video, physical AI](https://vibhuverma17.github.io/backprop-to-bots/#part-beyond) | Vision Transformers, diffusion, video models, robotics, world models | page only |
+| [VI. Physics engines and games](https://vibhuverma17.github.io/backprop-to-bots/#part-sim) | Simulators, sim-to-real, games as AI testbeds | page only |
+| [VII. Glossary](https://vibhuverma17.github.io/backprop-to-bots/#part-four) | Every key term in a sentence or two | page only |
 
 [`docs/`](docs/) lists every section with a direct link.
 
