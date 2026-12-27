@@ -10,12 +10,16 @@ from the paper alone.
 
 ![A GRU cell: reset gate, candidate, update gate, then the blended new state](../../../docs/gifs/nn_to_attention/gru.gif)
 
-**Results so far: [tanh vs LSTM vs GRU on JSB Chorales, one run](results/jsb/).** GRU is best
+**Start with the notebook: [`gru.ipynb`](gru.ipynb).** It has the whole project in one place, with the results
+saved inside, so you can read it without running anything.
+
+The notebook covers four music collections. The results below are from the first run, on one of them.
+
+**The first run: [tanh vs LSTM vs GRU on JSB Chorales, one run](results/jsb/).** GRU is best
 (test NLL 8.49; paper 8.54), but LSTM (8.53) and tanh (8.54) are within noise of it. Our tanh RNN is
 much stronger than the paper's (9.10), so the gap the paper reports doesn't show on this dataset.
 
-**Setup:** Mac mini (Apple M6, 32 GB), CPU. JSB Chorales only (the other datasets are offline or
-unreleased), the paper's three units, training and 10-learning-rate search, seed 0, about an hour for
+**Setup:** Mac mini (Apple M6, 32 GB), CPU. JSB Chorales only, the paper's three units, training and 10-learning-rate search, seed 0, about an hour for
 all 30 runs.
 
 **In short:** on short music sequences, gating buys little: all three units reach the same NLL at
@@ -55,9 +59,8 @@ notes, 88-note piano roll): average negative log-likelihood per time step for th
 
 ## Differences from the paper
 
-- **Other datasets:** Nottingham, MuseData and Piano-midi aren't reproduced, because their original
-  host is offline and no verified mirror of the split was found. The Ubisoft speech sets were never
-  released. The report lists all their paper numbers.
+- **Other datasets:** Nottingham, MuseData and Piano-midi are in the notebook, from a public copy of
+  the data. The Ubisoft speech sets were never released. The report lists all their paper numbers.
 - **Parameter counts:** with the paper's unit counts on an 88-note roll, our models have 27.8k
   (tanh), 21.4k (LSTM) and 22.8k (GRU) parameters, against the paper's ≈20k each. The paper's input
   sizes (93–108) don't match the standard data either, so it likely encoded the notes differently.

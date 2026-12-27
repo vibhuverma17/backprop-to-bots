@@ -6,6 +6,9 @@ arXiv:1301.3781, 2013 (`paper/mikolov_2013a.pdf`), and Mikolov, Sutskever, Chen,
 (`paper/mikolov_2013b.pdf`). Skip-gram and CBOW, trained with negative sampling and subsampling of
 frequent words, scored on the papers' word-analogy test ("king − man + woman ≈ queen").
 
+**Start with the notebook: [`word2vec.ipynb`](word2vec.ipynb).** It has the whole project in one place, with the results
+saved inside, so you can read it without running anything.
+
 **Results so far: [five runs on text8](results/report.txt).** The best run gets 24.0% on word analogies,
 against the paper's 61% on about 50× more text. Subsampling makes training 1.7× faster and 15 negative
 samples beat 5, as in the paper. Skip-gram's lead on semantic questions does not show here.

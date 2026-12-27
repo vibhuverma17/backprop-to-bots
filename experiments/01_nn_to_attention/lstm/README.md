@@ -7,7 +7,13 @@ without vanishing.
 
 ![An LSTM cell's gates acting in turn on the cell state](../../../docs/gifs/nn_to_attention/lstm.gif)
 
-**Results so far: [Reber, adding and temporal order, short trials](results/short/).** On temporal
+**Start with the notebook: [`lstm.ipynb`](lstm.ipynb).** It has the whole project in one place, with the results
+saved inside, so you can read it without running anything.
+
+The notebook runs all of the paper's experiments except 2a and 2b, with 10 to 30 trials each. The
+results below are from an earlier, shorter run of three of them.
+
+**The first run: [Reber, adding and temporal order, short trials](results/short/).** On temporal
 order the LSTM is perfect in 3 of 3 trials (0 wrong of 2,560) and the plain RNN gets every sequence
 wrong. On the 100-step adding problem the LSTM makes 3–8 errors in 2,560 against the plain RNN's
 2,157. Embedded Reber does not reproduce (0 of 3): without a forget gate the cell state drifts until

@@ -7,6 +7,9 @@ processed in parallel and any two tokens are one attention step apart.
 
 ![The Transformer's encoder and decoder sub-layers lighting up in order](../../../docs/gifs/nn_to_attention/transformer.gif)
 
+**Start with the notebook: [`transformer.ipynb`](transformer.ipynb).** It has the whole project in one place, with the results
+saved inside, so you can read it without running anything.
+
 **Results so far: [the base model at laptop scale, English→German](results/mac-base/).** A 9.6M-parameter
 Transformer reaches **18.5 BLEU** on newstest2014 (paper's 65M base model: 27.3), with a tenth of the
 paper's training tokens, and was still improving when it stopped.

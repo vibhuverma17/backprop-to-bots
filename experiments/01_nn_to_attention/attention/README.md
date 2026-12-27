@@ -7,6 +7,9 @@ the encoder's states at every step.
 
 ![Attention weights over the source words changing for each output word](../../../docs/gifs/nn_to_attention/attention.gif)
 
+**Start with the notebook: [`attention.ipynb`](attention.ipynb).** It has the whole project in one place, with the results
+saved inside, so you can read it without running anything.
+
 **Results so far: [RNNencdec-50 vs RNNsearch-50 at laptop scale, English→French](results/mac-50/).**
 With the same size, data and 6-hour budget, RNNsearch reaches **17.3 BLEU** against the encoder–decoder's
 **4.8** (paper: 26.75 vs 17.82). The encoder–decoder falls 4× from short to long sentences, while

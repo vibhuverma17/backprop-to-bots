@@ -32,7 +32,7 @@ paper's idea, then what happened when we ran it on a Mac mini. For Part II, see
 
 **Our result:** XOR over time, letter prediction and word boundaries reproduce. Nouns and verbs separate in the hidden states, but less tidily than in the paper.
 
-[Code and full results](elman/) · [Explained on the page](https://vibhuverma17.github.io/backprop-to-bots/#p-rnn)
+[Notebook](elman/elman.ipynb) · [Code and full results](elman/) · [Explained on the page](https://vibhuverma17.github.io/backprop-to-bots/#p-rnn)
 
 ## [LSTM](lstm/) (Hochreiter & Schmidhuber, 1997)
 
@@ -40,9 +40,9 @@ paper's idea, then what happened when we ran it on a Mac mini. For Part II, see
 
 **Idea:** An additive cell state keeps the error signal from vanishing, so the network can link events more than 1,000 steps apart where a plain RNN fails.
 
-**Our result:** Tested over tens of steps, not 1,000. Temporal order (symbols about 40 steps apart): 0 of 2,560 wrong, where the plain RNN gets every sequence wrong. Adding problem (100 steps): 3–8 wrong against 2,157. Embedded Reber did not reproduce (0 of 3 trials), because without a forget gate the cell state drifts.
+**Our result:** At about 100 steps, temporal order, adding, multiplying and the noisy-signal tasks are solved in every trial, while a plain RNN stays at chance on temporal order. At 1,000 steps the results are mixed: one task holds up (9 of 10 trials), and others are solved in about half the trials or not at all. Embedded Reber does not reproduce (16 of 150 trials).
 
-[Code and full results](lstm/) · [Explained on the page](https://vibhuverma17.github.io/backprop-to-bots/#p-lstm)
+[Notebook](lstm/lstm.ipynb) · [Code and full results](lstm/) · [Explained on the page](https://vibhuverma17.github.io/backprop-to-bots/#p-lstm)
 
 ## [GRU](gru/) (Chung, Gulcehre, Cho & Bengio, 2014)
 
@@ -50,9 +50,9 @@ paper's idea, then what happened when we ran it on a Mac mini. For Part II, see
 
 **Idea:** The paper finds that at the same parameter budget, gated units beat the tanh RNN, and the simpler GRU holds its own against the LSTM.
 
-**Our result:** On JSB Chorales the GRU is best (test NLL 8.49), but the LSTM (8.53) and tanh RNN (8.54) are within noise of it, so the paper's gap over tanh does not show here.
+**Our result:** On four music collections the GRU has the best test score each time, but the tanh RNN stays close behind. The LSTM looks far worse on two of them until its output layer starts at the note frequencies. Then it matches the GRU.
 
-[Code and full results](gru/) · [Explained on the page](https://vibhuverma17.github.io/backprop-to-bots/#p-lstm)
+[Notebook](gru/gru.ipynb) · [Code and full results](gru/) · [Explained on the page](https://vibhuverma17.github.io/backprop-to-bots/#p-lstm)
 
 ## [Attention](attention/) (Bahdanau, Cho & Bengio, 2014)
 
@@ -62,7 +62,7 @@ paper's idea, then what happened when we ran it on a Mac mini. For Part II, see
 
 **Our result:** English→French at laptop scale: 17.3 BLEU with attention, 4.8 without (paper: 26.75 and 17.82). Only the model without attention collapses on long sentences.
 
-[Code and full results](attention/) · [Explained on the page](https://vibhuverma17.github.io/backprop-to-bots/#p-attention)
+[Notebook](attention/attention.ipynb) · [Code and full results](attention/) · [Explained on the page](https://vibhuverma17.github.io/backprop-to-bots/#p-attention)
 
 ## [BiLSTM-CRF](bilstm/) (Huang, Xu & Yu, 2015)
 
@@ -72,7 +72,7 @@ paper's idea, then what happened when we ran it on a Mac mini. For Part II, see
 
 **Our result:** The paper's ranking reproduces on both tasks: BiLSTM-CRF is best, with 93.83 chunking F1 and 86.05 NER F1 (paper: 94.40 and 84.74).
 
-[Code and full results](bilstm/) · [Explained on the page](https://vibhuverma17.github.io/backprop-to-bots/#p-bi)
+[Notebook](bilstm/bilstm.ipynb) · [Code and full results](bilstm/) · [Explained on the page](https://vibhuverma17.github.io/backprop-to-bots/#p-bi)
 
 ## [Transformer](transformer/) (Vaswani et al., 2017)
 
@@ -82,7 +82,7 @@ paper's idea, then what happened when we ran it on a Mac mini. For Part II, see
 
 **Our result:** English→German at laptop scale: 18.5 BLEU with 9.6M parameters and a tenth of the paper's training tokens (paper: 27.3 with 65M parameters). It was still improving when it stopped.
 
-[Code and full results](transformer/) · [Explained on the page](https://vibhuverma17.github.io/backprop-to-bots/#p-bridge)
+[Notebook](transformer/transformer.ipynb) · [Code and full results](transformer/) · [Explained on the page](https://vibhuverma17.github.io/backprop-to-bots/#p-bridge)
 
 ## How complete are these?
 

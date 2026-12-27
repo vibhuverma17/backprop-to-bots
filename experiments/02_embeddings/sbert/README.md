@@ -5,6 +5,9 @@ arXiv:1908.10084, 2019 (`paper/reimers_2019.pdf`). One BERT encodes each sentenc
 mean of its token vectors is the sentence embedding. Fine-tuning it as a siamese network on NLI pairs
 makes those embeddings good for comparing sentences with cosine similarity.
 
+**Start with the notebook: [`sbert.ipynb`](sbert.ipynb).** It has the whole project in one place, with the results
+saved inside, so you can read it without running anything.
+
 **Results so far: [Tables 1 and 2, one seed](results/report.txt).** Training on NLI pairs lifts the
 average STS score of BERT's averaged vectors from 52.6 to 73.4 (paper: 74.9). Training on STSb gives
 84.3 (paper: 84.7).

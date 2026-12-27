@@ -6,6 +6,9 @@ Jeffrey L. Elman, *Finding Structure in Time*, Cognitive Science 14, 179–211, 
 
 ![An RNN unrolled over four words, passing its hidden state forward](../../../docs/gifs/nn_to_attention/rnn.gif)
 
+**Start with the notebook: [`elman.ipynb`](elman.ipynb).** It has the whole project in one place, with the results
+saved inside, so you can read it without running anything.
+
 **Results so far: [all four simulations, one run](results/single-run/).** XOR, letter and word-boundary
 prediction reproduce. Nouns and verbs separate in the hidden states, but the tree is less tidy than
 the paper's Fig. 7, and ZOG joins the nouns rather than the humans specifically.

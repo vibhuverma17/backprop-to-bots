@@ -10,6 +10,9 @@ bidirectional RNN papers. Both test only on the TIMIT speech corpus, which is so
 
 ![Forward and backward LSTMs reading a sentence, then concatenated](../../../docs/gifs/nn_to_attention/bilstm.gif)
 
+**Start with the notebook: [`bilstm.ipynb`](bilstm.ipynb).** It has the whole project in one place, with the results
+saved inside, so you can read it without running anything.
+
 **Results so far: [the five taggers of Table 3, one run each](results/senna/).** The paper's ranking
 reproduces on both tasks: BI-LSTM-CRF is best (93.83 chunking F1, 86.05 NER F1; paper 94.40 and
 84.74), and every model lands within about 2.5 points of the paper.
