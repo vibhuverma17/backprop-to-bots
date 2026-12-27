@@ -13,7 +13,7 @@ Install [uv](https://docs.astral.sh/uv/), then start with the smallest. It takes
 
 ```bash
 git clone https://github.com/vibhuverma17/backprop-to-bots.git
-cd backprop-to-bots/experiments/nn_to_attention/elman
+cd backprop-to-bots/experiments/01_nn_to_attention/elman
 uv sync
 uv run python run.py reproduce
 ```

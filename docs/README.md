@@ -14,7 +14,7 @@ uv run --with pillow python docs/gifs/make_gifs.py attention    # just one
 
 ### [Part I: AlexNet → Transformer](https://vibhuverma17.github.io/backprop-to-bots/#part-one)
 
-[Replications](../experiments/nn_to_attention/)
+[Replications](../experiments/01_nn_to_attention/)
 
 - **0** · [Warm-up: forward and backward](https://vibhuverma17.github.io/backprop-to-bots/#p-tiny)
 - **1** · [AlexNet](https://vibhuverma17.github.io/backprop-to-bots/#p-alexnet)
@@ -29,7 +29,7 @@ uv run --with pillow python docs/gifs/make_gifs.py attention    # just one
 
 ### [Part II: Embeddings](https://vibhuverma17.github.io/backprop-to-bots/#part-three)
 
-[Replications](../experiments/embeddings/)
+[Replications](../experiments/02_embeddings/)
 
 - **10** · [word2vec in depth](https://vibhuverma17.github.io/backprop-to-bots/#p-w2v)
 - **11** · [BERT](https://vibhuverma17.github.io/backprop-to-bots/#p-bert)

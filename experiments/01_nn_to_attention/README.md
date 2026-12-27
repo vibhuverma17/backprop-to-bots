@@ -2,7 +2,7 @@
 
 Replications of the eight main papers in [Part I of the page](https://vibhuverma17.github.io/backprop-to-bots/#part-one). Each entry gives the
 paper's idea, then what happened when we ran it on a Mac mini. For Part II, see
-[embeddings](../embeddings/).
+[embeddings](../02_embeddings/).
 
 ## [AlexNet](alexnet/) (Krizhevsky, Sutskever & Hinton, 2012)
 
@@ -83,3 +83,9 @@ paper's idea, then what happened when we ran it on a Mac mini. For Part II, see
 **Our result:** English→German at laptop scale: 18.5 BLEU with 9.6M parameters and a tenth of the paper's training tokens (paper: 27.3 with 65M parameters). It was still improving when it stopped.
 
 [Code and full results](transformer/) · [Explained on the page](https://vibhuverma17.github.io/backprop-to-bots/#p-bridge)
+
+## How complete are these?
+
+Only the Elman RNN runs the paper's full setup. The others use less data, less training or fewer
+experiments. [COMPLETENESS.md](COMPLETENESS.md) compares each setup with its paper and lists what is
+missing.

@@ -1,7 +1,7 @@
 # Part II: embeddings
 
 Replications of three papers in [Part II of the page](https://vibhuverma17.github.io/backprop-to-bots/#part-three), all run on a Mac mini. For the
-papers before them, see [Part I](../nn_to_attention/).
+papers before them, see [Part I](../01_nn_to_attention/).
 
 ## [word2vec](word2vec/) (Mikolov et al., 2013)
 

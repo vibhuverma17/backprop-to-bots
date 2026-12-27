@@ -17,4 +17,4 @@ There are no experiments here yet. The ideas are explained in [Part III of the p
 - **26** · [Agent harnesses](https://vibhuverma17.github.io/backprop-to-bots/#p-harness)
 - **27** · [Evals and harness optimization](https://vibhuverma17.github.io/backprop-to-bots/#p-evals)
 
-For papers that have been replicated, see [Part I](../nn_to_attention/) and [Part II](../embeddings/).
+For papers that have been replicated, see [Part I](../01_nn_to_attention/) and [Part II](../02_embeddings/).
