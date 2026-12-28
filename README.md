@@ -18,7 +18,7 @@ uv sync
 uv run jupyter lab elman.ipynb
 ```
 
-Ten of the projects are notebooks with the results saved inside, so you can also just read them on
+All eleven projects are notebooks with the results saved inside, so you can also just read them on
 GitHub. Each project's README has its commands and differences from the paper.
 
 ## What's inside

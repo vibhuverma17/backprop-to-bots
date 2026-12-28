@@ -7,10 +7,16 @@ reference only, because they would take weeks on one Mac.
 
 ![A residual block: x goes through F and around it on a skip path](../../../docs/gifs/nn_to_attention/residual.gif)
 
+**Start with the notebook: [`resnet.ipynb`](resnet.ipynb).** It has the whole project in one place, with the results
+saved inside, so you can read it without running anything.
+
 **Results so far:** [10k-iteration run of plain vs ResNet at 20 and 56 layers](results/short-10k/). The degradation problem is reproduced: plain-56 has 3× plain-20's training error, while ResNet-56 trains as well as ResNet-20.
 
-**Setup:** Mac mini (Apple M6, 32 GB, MPS). Full CIFAR-10 and the paper's networks, but 10k of the
-64k iterations (learning rate never drops), one run per network, 3–10 minutes per run.
+**The full schedule, ResNet-20 only:** after all 64k steps it reaches **8.08%** test error (paper: 8.75%). The history is in
+[`results/full-64k/resnet20`](results/full-64k/resnet20/).
+
+**Setup:** Mac mini (Apple M6, 32 GB, MPS). Full CIFAR-10 and the paper's networks. The four-network
+comparison uses 10k of the 64k iterations (learning rate never drops), one run per network, 3–10 minutes per run.
 
 **In short:** adding layers can make a network *harder to train*, not just harder to generalise.
 Identity shortcuts remove the problem at no extra parameter cost.

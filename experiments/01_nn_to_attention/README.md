@@ -20,9 +20,9 @@ paper's idea, then what happened when we ran it on a Mac mini. For Part II, see
 
 **Idea:** Deeper isn't automatically better: a plain 56-layer net trains worse than a 20-layer one, and identity skip connections (F(x) + x) fix it.
 
-**Our result:** In a short run (10k of 64k iterations), training error is 42.9% for plain-56 against 14.1% for plain-20. With shortcuts it is 11.2% and 11.5%.
+**Our result:** In a short run (10k of 64k iterations), training error is 42.9% for plain-56 against 14.1% for plain-20. With shortcuts it is 11.2% and 11.5%. ResNet-20 also ran the full schedule and reached 8.08% test error, against 8.75% in the paper.
 
-[Code and full results](resnet/) · [Explained on the page](https://vibhuverma17.github.io/backprop-to-bots/#p-deep)
+[Notebook](resnet/resnet.ipynb) · [Code and full results](resnet/) · [Explained on the page](https://vibhuverma17.github.io/backprop-to-bots/#p-deep)
 
 ## [Elman RNN](elman/) (Elman, 1990)
 

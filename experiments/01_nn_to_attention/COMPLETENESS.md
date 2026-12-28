@@ -13,7 +13,7 @@ the scores came. The results are in each project's README.
 | Paper | Setup | Data | Model | Training | Experiments |
 |---|---|---|---|---|---|
 | [AlexNet](alexnet/) | **Scaled down** | 9,469 of 1.28M images, 10 of 1,000 classes | Same, with 10 outputs | 55 of 90 epochs | Main result and all 5 ablations |
-| [ResNet](resnet/) | **Shortened** | Full CIFAR-10 | Same | 10k of 64k steps | 4 of the CIFAR-10 networks |
+| [ResNet](resnet/) | **Shortened** | Full CIFAR-10 | Same | 10k of 64k steps. ResNet-20 also ran all 64k | 4 of the CIFAR-10 networks |
 | [Elman RNN](elman/) | **Full** | Same tasks, partly reconstructed | Same | Same | 4 of 4 |
 | [LSTM](lstm/) | **Partial** | Same generated tasks | Same | At most 3M sequences per trial | All 6, with 10–30 trials. 2a and 2b were never solved |
 | [GRU](gru/) | **Partial** | 4 of 6 datasets | Same unit counts | Same, with all 10 learning rates, at most 200 epochs | 3 of 3 units |
@@ -30,7 +30,7 @@ have 10–30 trials.
 |---|---|---|
 | AlexNet | The full ILSVRC-2012 training | 150 GB of data and weeks on one Mac. The code supports it. |
 | | ILSVRC-2010, the Fall 2009 and Fall 2011 results, CIFAR-10 | Different datasets, or details the paper doesn't give |
-| ResNet | The learning-rate drops at 32k and 48k steps | The run stops at 10k steps. The code supports the full 64k. |
+| ResNet | The full 64k steps, for all but ResNet-20 | Time. The other runs stop at 10k steps, before the learning rate drops. |
 | | Depths 32, 44, 110 and 1202 | Time. The code supports them. |
 | | ImageNet and object detection | Weeks on one Mac |
 | Elman RNN | Nothing | The learning rate, starting weights and some word lists are our assumptions, because the paper doesn't give them. |
@@ -43,6 +43,6 @@ have 10–30 trials.
 | BiLSTM-CRF | POS tagging | The Penn Treebank needs a paid licence |
 | | Table 2, with hand-made features | Not implemented |
 | Transformer | The full-size base and big models | They need a rented GPU. The code supports them. |
-| | The Table 3 variations | About 2.5 hours each. The code supports them. |
+| | The Table 3 variations at full size | Time. The notebook tries 7 of them on a small made-up language. |
 | | English→French | Needs a different data module |
 | | Parsing | The Penn Treebank needs a paid licence |
