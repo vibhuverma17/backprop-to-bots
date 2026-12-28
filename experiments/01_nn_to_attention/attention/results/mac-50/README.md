@@ -9,6 +9,8 @@ uv run python run.py reproduce --preset mac --models encdec-50 search-50 --set h
 uv run python run.py report --preset mac
 ```
 
+These scripts are no longer in the repository. They are in the [git history](https://github.com/vibhuverma17/backprop-to-bots/tree/823d911e5b39c4e39f9f482e448c3ca2566cbb58/experiments/01_nn_to_attention/attention).
+
 | | Paper | Ours (`mac` preset, 6 h each) |
 |---|---|---|
 | Model | hidden 1000, embeddings 620, 30k vocab per language | hidden 256, embeddings 256, 20k vocab per language: **16.9M** (encdec) and **17.7M** (search) parameters |

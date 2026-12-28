@@ -8,6 +8,8 @@ uv run python run.py reproduce --preset mac
 uv run python run.py report --preset mac
 ```
 
+These scripts are no longer in the repository. They are in the [git history](https://github.com/vibhuverma17/backprop-to-bots/tree/823d911e5b39c4e39f9f482e448c3ca2566cbb58/experiments/01_nn_to_attention/transformer).
+
 | | Paper (base) | Ours (`mac` preset) |
 |---|---|---|
 | Model | 6 layers, d_model 512, d_ff 2048, 8 heads, 65M parameters | 3 layers, d_model 256, d_ff 1024, 4 heads, **9.6M** parameters |
@@ -74,6 +76,6 @@ Not reproduced: English→French (36M pairs) and constituency parsing (Penn Tree
 - `history.jsonl`: dev perplexity every 1,000 steps
 - `config.json`: the exact settings
 - `train.log`: the training log, including the resume after the power cut
-- `perplexity.png`, drawn by `plot.py`: `uv run --with matplotlib python results/mac-base/plot.py`
+- `perplexity.png`: the curves above
 
 Checkpoints and the dataset are not included.

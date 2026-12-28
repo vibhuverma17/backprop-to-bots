@@ -21,14 +21,17 @@ well as training all of BERT.
 Where BERT sits in the story that leads to LLMs:
 [From Neural Networks to LLMs, Agents and Physical AI](https://vibhuverma17.github.io/backprop-to-bots/#p-bert).
 
-## Quick start
+## Run it
 
 ```bash
 uv sync
-uv run python run.py glue      # 5 GLUE tasks x 4 learning rates, plus two runs without pre-training
-uv run python run.py ner       # CoNLL-2003 NER: fine-tuning, then 6 frozen-feature variants
-uv run python run.py report
+uv run jupyter lab bert.ipynb
 ```
+
+The first run downloads BERT-base (about 440 MB) and two small datasets. A GPU helps a lot. It takes about 10 minutes on a Mac mini. The last block can delete the download again.
+
+The longer runs in [`results/`](results/) came from separate scripts, which are no longer here. They are in the
+[git history](https://github.com/vibhuverma17/backprop-to-bots/tree/823d911e5b39c4e39f9f482e448c3ca2566cbb58/experiments/02_embeddings/bert).
 
 ## What it reproduces
 
@@ -37,13 +40,6 @@ uv run python run.py report
   SST-2 are also trained from random weights, to show what pre-training is worth.
 - **Table 7 (NER):** fine-tuning vs frozen features fed to a two-layer BiLSTM: embeddings, last layer,
   second-to-last layer, weighted sum or concatenation of the last four, and weighted sum of all 12.
-
-## Paper → code
-
-- `bert/glue.py`: one linear layer on BERT's [CLS] vector, all weights trained, Adam with warm-up.
-- `bert/ner.py`: a linear layer on each word's first WordPiece for fine-tuning, and feature extraction
-  plus a BiLSTM tagger for the feature-based rows.
-- `bert/data.py`: GLUE from Hugging Face, and the same CoNLL-2003 copy the BiLSTM-CRF replication uses.
 
 ## Results
 

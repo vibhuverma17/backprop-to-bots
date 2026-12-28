@@ -27,19 +27,17 @@ Where bidirectional networks sit in the story that leads to LLMs:
 [From Neural Networks to LLMs, Agents and Physical AI](https://vibhuverma17.github.io/backprop-to-bots/#p-bi).
 The GIF comes from `docs/gifs/make_gifs.py`.
 
-## Quick start
+## Run it
 
 ```bash
 uv sync
-uv run python run.py reproduce                      # 2 tasks x 5 models, about 1 h on a CPU
-uv run python run.py reproduce --embeddings random  # extra: without pre-trained embeddings
-uv run python run.py report
+uv run jupyter lab bilstm.ipynb
 ```
 
-Data downloads on first use:
-- **CoNLL-2000:** a GitHub mirror of the original files.
-- **CoNLL-2003:** the zip that the Hugging Face loader uses.
-- **Senna:** a 194 MB archive from ronan.collobert.com (only the embeddings are kept), under Senna's non-commercial licence.
+The first run downloads CoNLL-2000 and the 194 MB Senna word vectors, which have a non-commercial licence. You don't need a GPU. It takes about 10 minutes. The last block can delete the download again.
+
+The longer runs in [`results/`](results/) came from separate scripts, which are no longer here. They are in the
+[git history](https://github.com/vibhuverma17/backprop-to-bots/tree/823d911e5b39c4e39f9f482e448c3ca2566cbb58/experiments/01_nn_to_attention/bilstm).
 
 ## What is reproduced
 
@@ -52,15 +50,6 @@ Table 3: the five taggers with Senna embeddings and word features only, on two f
 | CRF | 85.34 | 77.41 |
 | LSTM-CRF | 93.13 | 81.45 |
 | BI-LSTM-CRF | **94.40** | **84.74** |
-
-## Paper → code
-
-- `bilstm/model.py`: the five taggers, with 50-d embeddings, a 300-unit LSTM per direction, and a
-  linear-chain CRF (forward algorithm and Viterbi, checked against brute force).
-- `bilstm/train.py`: SGD at learning rate 0.1, up to 10 epochs, keeping the best validation epoch,
-  and chunk-level F1 as conlleval computes it.
-- `bilstm/data.py`: the BIO2 tagging the paper uses (CoNLL-2003's IOB1 tags are converted), and
-  1,000 training sentences held out for chunking validation, since CoNLL-2000 has no validation set.
 
 ## Not reproduced
 

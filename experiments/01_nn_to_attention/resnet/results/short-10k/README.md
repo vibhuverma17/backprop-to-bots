@@ -8,6 +8,8 @@ uv run python run.py reproduce --experiments fig1,resnet20,resnet56 \
     --set train.iterations=10000 train.eval_every=500 train.output_dir=runs/short
 ```
 
+These scripts are no longer in the repository. They are in the [git history](https://github.com/vibhuverma17/backprop-to-bots/tree/823d911e5b39c4e39f9f482e448c3ca2566cbb58/experiments/01_nn_to_attention/resnet).
+
 Everything matches the paper's setup except the length: 10,000 of the 64,000 iterations, all at
 learning rate 0.1, so the drops at 32k and 48k never happen. Each run took 3–10 minutes.
 

@@ -11,6 +11,8 @@ uv run python run.py reproduce adding-100-rnn order-6a-rnn --trials 1
 uv run python run.py report
 ```
 
+These scripts are no longer in the repository. They are in the [git history](https://github.com/vibhuverma17/backprop-to-bots/tree/823d911e5b39c4e39f9f482e448c3ca2566cbb58/experiments/01_nn_to_attention/lstm).
+
 The networks, weight counts (276, 93 and 156, exactly the paper's), initialisation, gate biases,
 learning rates and stopping rules are the paper's. Two things are cut to save time:
 - **Trials:** 2–3 per task instead of the paper's 10–30, and 1 per control.

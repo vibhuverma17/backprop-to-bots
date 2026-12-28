@@ -25,27 +25,17 @@ Where the Transformer sits in the story that leads to LLMs:
 [From Neural Networks to LLMs, Agents and Physical AI](https://vibhuverma17.github.io/backprop-to-bots/#p-bridge).
 The GIF comes from `docs/gifs/make_gifs.py`.
 
-## Quick start
+## Run it
 
 ```bash
 uv sync
-uv run python run.py reproduce --preset mac                        # base model at laptop scale
-uv run python run.py reproduce --preset mac --experiments table3   # every Table 3 variant
-uv run python run.py reproduce --preset base                       # the paper's base model (GPU)
-uv run python run.py evaluate base --preset mac --limit 300        # quick partial BLEU
-uv run python run.py report --preset mac
+uv run jupyter lab transformer.ipynb
 ```
 
-| Preset | N / d_model / d_ff / h | Vocab | Data | Steps × tokens per step |
-|---|---|---|---|---|
-| `base` | 6 / 512 / 2048 / 8 | 37k shared BPE | all ~4.5M pairs | 100k × 25k + 25k |
-| `big` | 6 / 1024 / 4096 / 16 | 37k shared BPE | all ~4.5M pairs | 300k × 25k + 25k |
-| `mac` | 3 / 256 / 1024 / 4 | 16k shared BPE | 1M pairs | 30k × 8k + 8k |
+It downloads no data, because it translates a small made-up language. You don't need a GPU. It takes 10 to 15 minutes.
 
-The paper trained the base model in 12 hours on 8 P100 GPUs and the big model in 3.5 days, so
-`base` and `big` need a rented GPU. The `mac` preset keeps the method and shrinks model, data and
-steps. Data (0.8 GB from Hugging Face) downloads, is tokenized and BPE-encoded on first use, and
-is cached in `data/`.
+The longer runs in [`results/`](results/) came from separate scripts, which are no longer here. They are in the
+[git history](https://github.com/vibhuverma17/backprop-to-bots/tree/823d911e5b39c4e39f9f482e448c3ca2566cbb58/experiments/01_nn_to_attention/transformer).
 
 ## What is reproduced
 
@@ -56,23 +46,6 @@ is cached in `data/`.
   sinusoidal positions. Each reports development perplexity per wordpiece, development BLEU and
   parameter count. Two of the paper's claims are checked automatically: single-head attention is
   about 0.9 BLEU worse, and learned positions match sinusoids.
-
-## Paper → code
-
-- `transformer/model.py`: Sec. 3 exactly:
-  - scaled dot-product attention with h heads of size d_k and d_v
-  - post-norm residual sub-layers, LayerNorm(x + Dropout(Sublayer(x)))
-  - ReLU feed-forward layers
-  - sinusoidal or learned positions, with dropout on embeddings + positions
-  - one weight matrix shared by both embeddings and the output softmax, scaled by √d_model
-- **Parameter counts** match Table 3 within 2–4M for every variant. The gap is constant and scales
-  with d_model, so it comes from the vocabulary size alone, not the architecture.
-- `transformer/train.py`: Adam (0.9, 0.98, 10⁻⁹), the warm-up schedule
-  lrate = d_model^−0.5 · min(step^−0.5, step · 4000^−1.5), label smoothing 0.1, and batches of
-  ~25k source + ~25k target tokens grouped by length.
-- `transformer/evaluate.py`: the test model averages the last 5 checkpoints (base) or 20 (big),
-  decoding uses beam 4 with length penalty 0.6 and at most input + 50 tokens, and BLEU is tokenized
-  with compound splitting, the paper's convention, plus detokenized sacreBLEU alongside.
 
 ## Differences from the paper
 

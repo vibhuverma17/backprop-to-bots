@@ -22,26 +22,23 @@ text.
 Where word2vec sits in the story that leads to LLMs:
 [From Neural Networks to LLMs, Agents and Physical AI](https://vibhuverma17.github.io/backprop-to-bots/#p-w2v).
 
-## Quick start
+## Run it
 
 ```bash
 uv sync
-uv run python run.py reproduce     # 5 runs on text8 (17M words), about 4 h on a CPU
-uv run python run.py report
+uv run jupyter lab word2vec.ipynb
 ```
+
+The first run downloads text8, 30 MB of text with 17 million words. You don't need a GPU. It takes about 8 minutes. The last block can delete the download again.
+
+The longer runs in [`results/`](results/) came from separate scripts, which are no longer here. They are in the
+[git history](https://github.com/vibhuverma17/backprop-to-bots/tree/823d911e5b39c4e39f9f482e448c3ca2566cbb58/experiments/02_embeddings/word2vec).
 
 ## What it reproduces
 
 - **2013b Table 1:** skip-gram with 5 or 15 negative samples, with and without subsampling.
 - **2013a Table 5:** skip-gram vs CBOW at 300 dimensions and 3 epochs.
 - **2013a Table 2:** CBOW accuracy on questions restricted to the 30k most frequent words.
-
-## Paper → code
-
-- `word2vec/model.py`: skip-gram and CBOW with negative sampling, with the papers' SGD update written
-  out by hand as in the original word2vec.c, applied a batch of pairs at a time.
-- `word2vec/train.py`: subsampling, the random window, and the learning rate decayed linearly to 0.
-- `word2vec/analogy.py`: the analogy test, with the three question words excluded and exact match only.
 
 ## Results
 

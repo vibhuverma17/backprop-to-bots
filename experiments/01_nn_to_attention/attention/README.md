@@ -26,23 +26,17 @@ Where attention sits in the story that leads to LLMs:
 [From Neural Networks to LLMs, Agents and Physical AI](https://vibhuverma17.github.io/backprop-to-bots/#p-attention).
 The GIF comes from `docs/gifs/make_gifs.py`.
 
-## Quick start
+## Run it
 
 ```bash
 uv sync
-uv run python run.py reproduce --preset mac      # laptop-size models, 12 h budget each (4 models)
-uv run python run.py reproduce --preset paper    # paper sizes: about 5 GPU-days per model
-uv run python run.py evaluate search-50 --preset mac --limit 500   # quick partial BLEU
-uv run python run.py report --preset mac
+uv run jupyter lab attention.ipynb
 ```
 
-| Preset | Sizes (n / m / l / n′) | Vocab | Data | Budget per model |
-|---|---|---|---|---|
-| `paper` | 1000 / 620 / 500 / 1000 | 30k | all WMT'14 fr-en (~40M pairs) | 120 h |
-| `mac` | 256 / 256 / 256 / 256 | 20k | 1M pairs from 3 shards | 12 h |
+It downloads no data, because it translates a small made-up language. You don't need a GPU. It takes about 8 minutes.
 
-The `mac` preset keeps the method and shrinks the scale. Expect much lower BLEU than the paper, but
-the same order (RNNsearch above RNNencdec) and the same shape in Fig. 2.
+The longer runs in [`results/`](results/) came from separate scripts, which are no longer here. They are in the
+[git history](https://github.com/vibhuverma17/backprop-to-bots/tree/823d911e5b39c4e39f9f482e448c3ca2566cbb58/experiments/01_nn_to_attention/attention).
 
 ## What is reproduced
 
@@ -59,16 +53,6 @@ It also reproduces two figures:
 - **Fig. 2, BLEU vs. sentence length:** the encoder–decoder collapses on long sentences; RNNsearch-50 doesn't.
 - **Fig. 3, alignment heatmaps:** which source words each output word attended to.
 
-## Paper → code
-
-- `attention/model.py`: Appendix A exactly:
-  - Cho et al.'s gated units throughout.
-  - A bidirectional encoder for RNNsearch. RNNencdec instead gets one context vector c = tanh(V h_T).
-  - The alignment model e = v·tanh(W s + U h), and a single maxout output layer.
-  - Appendix B.1's initialization: orthogonal recurrent weights, N(0, 0.001²) for W_a and U_a, N(0, 0.01²) elsewhere.
-- `attention/train.py`: Adadelta (ρ 0.95, ε 1e-6), gradient norm ≤ 1, and batches of 80 cut from length-sorted groups of 1,600.
-- `attention/evaluate.py`: beam search, and BLEU on Moses-tokenized text (like multi-bleu.perl), both for all sentences and with no unknown words.
-
 ## Differences from the paper
 
 - **Training data:** the paper uses a 348M-word subset picked by Axelrod et al.'s data selection,
@@ -76,5 +60,5 @@ It also reproduces two figures:
 - **Validation set:** newstest2013 only (the paper adds 2012).
 - **Beam search:** the beam size isn't stated, so 12 is assumed (GroundHog's default). Finished
   hypotheses are ranked by log-probability per word.
-- **RNNsearch-50\*** (trained until the dev set stopped improving) needs a longer `--set hours=...`.
+- **RNNsearch-50\*** (trained until the dev set stopped improving) was not run.
 - **Moses** (phrase-based statistical translation) comes from outside the paper's methods, so it isn't rerun.

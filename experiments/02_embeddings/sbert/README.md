@@ -21,15 +21,17 @@ that.
 Where Sentence-BERT sits in the story that leads to LLMs:
 [From Neural Networks to LLMs, Agents and Physical AI](https://vibhuverma17.github.io/backprop-to-bots/#p-sent).
 
-## Quick start
+## Run it
 
 ```bash
 uv sync
-uv run python run.py baselines   # untrained BERT (mean and [CLS]) and averaged word2vec vectors
-uv run python run.py nli         # SBERT-NLI-base: one epoch over SNLI + MultiNLI (4.5 h on an M-series GPU)
-uv run python run.py stsb        # Table 2: STSb training, from BERT and from SBERT-NLI (run nli first)
-uv run python run.py report
+uv run jupyter lab sbert.ipynb
 ```
+
+The first run downloads BERT-base (about 440 MB), a small ready-made model and the STS sentence pairs. A GPU helps a lot. It takes about 10 minutes on a Mac mini. The last block can delete the download again.
+
+The longer runs in [`results/`](results/) came from separate scripts, which are no longer here. They are in the
+[git history](https://github.com/vibhuverma17/backprop-to-bots/tree/823d911e5b39c4e39f9f482e448c3ca2566cbb58/experiments/02_embeddings/sbert).
 
 ## What it reproduces
 
@@ -38,13 +40,6 @@ uv run python run.py report
   experiment.
 - **Table 2:** STSb test after training on STSb with the regression objective, starting from BERT and
   from SBERT-NLI.
-
-## Paper → code
-
-- `sbert/model.py`: mean pooling over BERT's token vectors, and the softmax head on (u, v, |u − v|).
-- `sbert/train.py`: the classification objective on NLI (batch 16, learning rate 2e-5, 10% warm-up,
-  one epoch) and the cosine regression objective on STSb (4 epochs).
-- `sbert/data.py`: SNLI, MultiNLI and the seven STS test sets from Hugging Face.
 
 ## Results
 

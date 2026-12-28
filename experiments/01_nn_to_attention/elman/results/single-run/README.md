@@ -8,6 +8,8 @@ uv run python run.py reproduce
 uv run python run.py report
 ```
 
+These scripts are no longer in the repository. They are in the [git history](https://github.com/vibhuverma17/backprop-to-bots/tree/823d911e5b39c4e39f9f482e448c3ca2566cbb58/experiments/01_nn_to_attention/elman).
+
 The networks, input streams and pass counts are the paper's (see the main README for the
 reconstructed parts). The whole run takes about 30 seconds.
 

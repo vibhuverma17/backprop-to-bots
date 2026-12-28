@@ -8,6 +8,8 @@ bash scripts/get_imagenette.sh
 uv run python run.py reproduce --config configs/imagenette.yaml
 ```
 
+These scripts are no longer in the repository. They are in the [git history](https://github.com/vibhuverma17/backprop-to-bots/tree/823d911e5b39c4e39f9f482e448c3ca2566cbb58/experiments/01_nn_to_attention/alexnet).
+
 Imagenette is 10 easy-to-separate ImageNet classes: 9,469 training and 3,925 validation images,
 against the paper's 1,000 classes and 1.28M images. Everything else is the paper's: architecture
 (apart from the 10-way output), N(0, 0.01) weights with biases of 1, SGD with momentum 0.9 and
@@ -81,6 +83,6 @@ PyTorch's default initialisation, learned from the first epoch.
 - `<run>/metrics.jsonl`: training and validation loss/accuracy every epoch; `results.json`: final
   centre-patch and 10-patch errors; `config.yaml`: the exact settings
 - `failed/<run>_seed<n>/`: the starts that never left chance, or were stopped, with configs and metrics
-- `curves.png`, drawn by `plot.py`: `uv run --with matplotlib python results/imagenette/plot.py`
+- `curves.png`: the curves above
 
 Checkpoints and the dataset are not included.

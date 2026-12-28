@@ -9,6 +9,8 @@ uv run python run.py reproduce
 uv run python run.py report
 ```
 
+These scripts are no longer in the repository. They are in the [git history](https://github.com/vibhuverma17/backprop-to-bots/tree/823d911e5b39c4e39f9f482e448c3ca2566cbb58/experiments/01_nn_to_attention/gru).
+
 The paper's setup: three units at about the same parameter count (tanh 100, LSTM 36, GRU 46),
 RMSProp, 10 learning rates drawn log-uniformly from exp(−12) to exp(−6) for each unit, the best one
 picked by validation NLL, early stopping. The 30 runs took about an hour in all (around 100

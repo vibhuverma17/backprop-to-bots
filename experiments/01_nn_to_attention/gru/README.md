@@ -30,13 +30,17 @@ Where the GRU sits in the story that leads to LLMs:
 [From Neural Networks to LLMs, Agents and Physical AI](https://vibhuverma17.github.io/backprop-to-bots/#p-lstm).
 The GIF comes from `docs/gifs/make_gifs.py`.
 
-## Quick start
+## Run it
 
 ```bash
 uv sync
-uv run python run.py reproduce     # 3 units x 10 learning rates, about 1 h on a CPU
-uv run python run.py report        # Table 2 next to ours, plus Fig. 2 learning curves in runs/
+uv run jupyter lab gru.ipynb
 ```
+
+The first run downloads JSB Chorales, a small music dataset. You don't need a GPU. It takes about 8 minutes. The last block can delete the download again.
+
+The longer runs in [`results/`](results/) came from separate scripts, which are no longer here. They are in the
+[git history](https://github.com/vibhuverma17/backprop-to-bots/tree/823d911e5b39c4e39f9f482e448c3ca2566cbb58/experiments/01_nn_to_attention/gru).
 
 ## What is reproduced
 
@@ -48,14 +52,6 @@ notes, 88-note piano roll): average negative log-likelihood per time step for th
 | tanh | 100 | 8.82 / 9.10 |
 | LSTM | 36 | 8.15 / 8.67 |
 | GRU | 46 | **6.94 / 8.54** (best) |
-
-## Paper → code
-
-- `gru/model.py`: tanh unit; LSTM as in Graves (2013), with diagonal peephole weights; GRU as in
-  Cho et al. Each drives one logistic output per note and predicts each frame from the earlier ones.
-- `gru/train.py`: the paper's training setup: RMSProp with weight noise (std 0.075) on every update,
-  the gradient norm clipped to 1, the learning rate picked from 10 log-uniform draws exp(U(−12, −6))
-  by validation NLL, and early stopping on validation NLL.
 
 ## Differences from the paper
 

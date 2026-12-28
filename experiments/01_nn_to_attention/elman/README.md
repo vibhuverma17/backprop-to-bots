@@ -23,16 +23,17 @@ Where the simple RNN sits in the story that leads to LLMs:
 [From Neural Networks to LLMs, Agents and Physical AI](https://vibhuverma17.github.io/backprop-to-bots/#p-rnn).
 The GIF comes from `docs/gifs/make_gifs.py`.
 
-## Quick start
+## Run it
 
 ```bash
 uv sync
-uv run python run.py reproduce        # all four simulations, about 30 seconds on a CPU
-uv run python run.py report
+uv run jupyter lab elman.ipynb
 ```
 
-Figures go to `runs/`. NumPy only, no GPU: the networks are tiny and train one step at a time, as
-in the paper.
+It downloads no data. You don't need a GPU. It takes about a minute.
+
+The longer runs in [`results/`](results/) came from separate scripts, which are no longer here. They are in the
+[git history](https://github.com/vibhuverma17/backprop-to-bots/tree/823d911e5b39c4e39f9f482e448c3ca2566cbb58/experiments/01_nn_to_attention/elman).
 
 ## What is reproduced
 
@@ -42,13 +43,6 @@ in the paper.
 | Letter sequences (Figs. 4–5) | 6-20-6, 200 passes | error high on consonants, low on vowels; the Consonant bit is predictable even when the letter is not | per-letter and per-bit error |
 | Letters in words (Fig. 6) | 5-20-5, 10 passes | error peaks at the start of each word: word boundaries emerge from prediction | error at word onsets vs inside words |
 | Word order (Figs. 7–8) | 31-150-31, 6 passes over 10,000 sentences | RMS 0.053 and cosine 0.916 against the true next-word probabilities; hidden states cluster into nouns/verbs and animate/inanimate; a new word ZOG used like MAN clusters with the humans | the numbers, cluster purity, ZOG's nearest word |
-
-## Paper → code
-
-- `elman/srn.py`: logistic hidden and output units, context units starting at 0.5, plain backprop
-  each step with the context treated as an input (no backprop through time).
-- `elman/tasks.py`: the four input streams, from the paper's descriptions and Tables 1–4.
-- `elman/simulations.py`: training, the measurements above and the figures.
 
 ## Differences from the paper
 

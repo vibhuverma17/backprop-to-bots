@@ -9,6 +9,8 @@ uv run python run.py reproduce
 uv run python run.py report
 ```
 
+These scripts are no longer in the repository. They are in the [git history](https://github.com/vibhuverma17/backprop-to-bots/tree/823d911e5b39c4e39f9f482e448c3ca2566cbb58/experiments/01_nn_to_attention/bilstm).
+
 Everything is the paper's setup: 50-d Senna embeddings, 300 LSTM units per direction, SGD at
 learning rate 0.1, up to 10 epochs, keeping the best validation epoch. The ten runs took 55 minutes
 in all (14–66 seconds per epoch).
@@ -62,6 +64,6 @@ and POS tagging, which needs the LDC-licensed Penn Treebank.
 - `report.txt`: `run.py report` output, paper vs ours and the paper's claims checked
 - `results.json`: validation and test F1 for every run, and validation F1 and wall time per epoch
 - `train.log`: one line per epoch
-- `curves.png`, drawn by `plot.py`: `uv run --with matplotlib python results/senna/plot.py`
+- `curves.png`: the curves above
 
 Embeddings, datasets and checkpoints are not included.

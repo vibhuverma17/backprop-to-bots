@@ -28,21 +28,21 @@ have 10–30 trials.
 
 | Paper | Not run | Why |
 |---|---|---|
-| AlexNet | The full ILSVRC-2012 training | 150 GB of data and weeks on one Mac. The code supports it. |
+| AlexNet | The full ILSVRC-2012 training | 150 GB of data and weeks on one Mac. |
 | | ILSVRC-2010, the Fall 2009 and Fall 2011 results, CIFAR-10 | Different datasets, or details the paper doesn't give |
 | ResNet | The full 64k steps, for all but ResNet-20 | Time. The other runs stop at 10k steps, before the learning rate drops. |
-| | Depths 32, 44, 110 and 1202 | Time. The code supports them. |
+| | Depths 32, 44, 110 and 1202 | Time. |
 | | ImageNet and object detection | Weeks on one Mac |
 | Elman RNN | Nothing | The learning rate, starting weights and some word lists are our assumptions, because the paper doesn't give them. |
 | LSTM | Trials beyond 3M sequences (1M for experiment 2c) | Time |
 | | Weight updates inside each sequence | We update once per sequence. |
 | GRU | Ubisoft A and B | Never released |
-| Attention | The two 30-word models | Another 12 hours. The code supports them. |
+| Attention | The two 30-word models | Another 12 hours. |
 | | RNNsearch-50 trained until it stops improving | Time |
 | | The paper's selected training data | Its download page is offline, so we sample the full corpus. |
 | BiLSTM-CRF | POS tagging | The Penn Treebank needs a paid licence |
 | | Table 2, with hand-made features | Not implemented |
-| Transformer | The full-size base and big models | They need a rented GPU. The code supports them. |
+| Transformer | The full-size base and big models | They need a rented GPU. |
 | | The Table 3 variations at full size | Time. The notebook tries 7 of them on a small made-up language. |
 | | English→French | Needs a different data module |
 | | Parsing | The Penn Treebank needs a paid licence |
