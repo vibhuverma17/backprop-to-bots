@@ -9,6 +9,9 @@ Where AlexNet sits in the story that leads to LLMs:
 [From Neural Networks to LLMs, Agents and Physical AI](https://vibhuverma17.github.io/backprop-to-bots/).
 The GIF comes from `docs/gifs/make_gifs.py`.
 
+**Start with the notebook: [`alexnet.ipynb`](alexnet.ipynb).** It has the whole project in one place, with the results
+saved inside, so you can read it without running anything.
+
 **Results so far: [every experiment on smaller data](results/imagenette/).** We ran the paper's
 recipe on Imagenette (10 ImageNet classes, 9.5k training images) instead of ILSVRC-2012
 (1,000 classes, 1.28M images), which needs a 150 GB download and weeks on one Mac. The absolute

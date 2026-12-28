@@ -12,7 +12,7 @@ paper's idea, then what happened when we ran it on a Mac mini. For Part II, see
 
 **Our result:** On Imagenette (10 ImageNet classes), 18.2% top-1 error against 49.6% for LeNet-5 trained the same way. Dropout and overlapping pooling clearly help; local response normalization and PCA colour noise are too small to show at this scale.
 
-[Code and full results](alexnet/) · [Explained on the page](https://vibhuverma17.github.io/backprop-to-bots/#p-alexnet)
+[Notebook](alexnet/alexnet.ipynb) · [Code and full results](alexnet/) · [Explained on the page](https://vibhuverma17.github.io/backprop-to-bots/#p-alexnet)
 
 ## [ResNet on CIFAR-10](resnet/) (He, Zhang, Ren & Sun, 2015)
 
