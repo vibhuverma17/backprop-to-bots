@@ -21,7 +21,8 @@ then fine-tune it for each task.
 
 **Our result:** starting from the released weights, fine-tuning matches the paper's dev scores (SST-2:
 92.8 against 92.7). The same network without pre-training loses 11–12 points. For NER, frozen features
-come within a point of fine-tuning (94.4 against 95.2 F1).
+come within a point of fine-tuning (94.4 against 95.2 F1). After only 1,500 SQuAD questions, it
+gives exactly the right answer to 53% of new ones.
 
 [Notebook](bert/bert.ipynb) · [Code and full results](bert/) · [Explained on the page](https://vibhuverma17.github.io/backprop-to-bots/#p-bert)
 
@@ -31,7 +32,8 @@ come within a point of fine-tuning (94.4 against 95.2 F1).
 similarity.
 
 **Our result:** training on NLI pairs lifts the average STS score of BERT's averaged vectors from 52.6
-to 73.4 (paper: 74.9). Training on STSb gives 84.3 (paper: 84.7).
+to 73.4 (paper: 74.9). Training on STSb gives 84.3 (paper: 84.7). A small test on 500 pairs
+ranks the kinds of pooling as the paper does: MEAN 81.0, CLS 77.2, MAX 65.3.
 
 [Notebook](sbert/sbert.ipynb) · [Code and full results](sbert/) · [Explained on the page](https://vibhuverma17.github.io/backprop-to-bots/#p-sent)
 
