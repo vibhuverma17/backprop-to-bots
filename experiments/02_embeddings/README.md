@@ -37,6 +37,17 @@ ranks the kinds of pooling as the paper does: MEAN 81.0, CLS 77.2, MAX 65.3.
 
 [Notebook](sbert/sbert.ipynb) · [Code and full results](sbert/) · [Explained on the page](https://vibhuverma17.github.io/backprop-to-bots/#p-sent)
 
+## [Benchmarks](benchmarks/): which embeddings are any good?
+
+**Idea:** run the same two tests on all of the above: do the similarities match what people think (STS),
+and does search find the right paper (SciFact, from BEIR)?
+
+**Our result:** good at similarity does not mean good at search. Sentence-BERT scores 77.0 on STS but only
+8.9 on SciFact. MiniLM, a small newer model, does well on both (82.0 and 64.6), and plain keyword search
+ties with it on SciFact (66.0). Our scores for MiniLM match the published ones.
+
+[Notebook](benchmarks/benchmarks.ipynb) · [Code and results](benchmarks/) · [Explained on the page](https://vibhuverma17.github.io/backprop-to-bots/#p-embq)
+
 ## Papers without an experiment
 
 | Paper | Why no experiment |
