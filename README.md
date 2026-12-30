@@ -9,19 +9,19 @@ Sentence-BERT. All of them ran on a Mac mini.
 
 ## Run one
 
-Install [uv](https://docs.astral.sh/uv/), then start with the smallest.
+Install [uv](https://docs.astral.sh/uv/), then start with the warm-up: one forward and backward pass by hand.
 
 ```bash
 git clone https://github.com/vibhuverma17/backprop-to-bots.git
-cd backprop-to-bots/experiments/01_nn_to_attention/elman
+cd backprop-to-bots/experiments/01_nn_to_attention/warmup
 uv sync
-uv run jupyter lab elman.ipynb
+uv run jupyter lab warmup.ipynb
 ```
 
-All eleven projects are notebooks with the results saved inside, so you can also just read them on
+Every project is a notebook with the results saved inside, so you can also just read them on
 GitHub. Each project's README has its commands and differences from the paper.
 
 ## What's inside
 
 - [`docs/`](docs/): the page and its animations
-- [`experiments/`](experiments/): the replications, one folder per paper
+- [`experiments/`](experiments/): the replications, one folder per paper, and a warm-up

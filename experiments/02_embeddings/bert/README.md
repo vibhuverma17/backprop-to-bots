@@ -6,7 +6,8 @@ Understanding*, arXiv:1810.04805, 2018 (`paper/devlin_2018.pdf`). Pre-training B
 paper does with it.
 
 **Start with the notebook: [`bert.ipynb`](bert.ipynb).** It has the whole project in one place, with the results
-saved inside, so you can read it without running anything.
+saved inside, so you can read it without running anything. It also trains a tiny BERT on hidden words, in a made-up
+language, to show how the pre-training works.
 
 **Results so far: [five GLUE tasks and CoNLL-2003 NER](results/report.txt).** Fine-tuning matches the
 paper's dev scores (SST-2: 92.8 against 92.7). The same network without pre-training loses 11–12 points.

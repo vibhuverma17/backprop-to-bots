@@ -4,6 +4,9 @@ Replications of the eight main papers in [Part I of the page](https://vibhuverma
 paper's idea, then what happened when we ran it on a Mac mini. For Part II, see
 [embeddings](../02_embeddings/).
 
+New to backpropagation? Start with the [warm-up](warmup/). It does one forward and backward pass by hand, then
+trains a small network with it. ([Notebook](warmup/warmup.ipynb) · [Explained on the page](https://vibhuverma17.github.io/backprop-to-bots/#p-tiny))
+
 ## [AlexNet](alexnet/) (Krizhevsky, Sutskever & Hinton, 2012)
 
 ![AlexNet architecture, animated layer by layer](../../docs/gifs/nn_to_attention/alexnet.gif)
